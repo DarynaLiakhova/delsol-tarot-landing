@@ -1,0 +1,21 @@
+node_modules/
+test-results/
+playwright-report/
+tests/__screens__/
+.superpowers/
+
+# Только у разработчика, не публикуется на GitHub Pages (репозиторий публичный, Pages раздаёт всю ветку main):
+# тесты с копиями страницы, инструменты, рабочие заметки, архивы, исходники и черновые картинки
+tests/
+tools/
+docs/
+audio-src/
+Archive.zip
+h1672.png
+package.json
+package-lock.json
+playwright.config.js
+assets/library/
+*.zip
+.DS_Store
+.env*

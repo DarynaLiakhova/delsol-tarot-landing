@@ -7,263 +7,494 @@
 <meta name="description" content="Авторская платформа для изучения Таро: библиотека видеоуроков, конспектов и методологии на основе 17 лет практики.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#15291F}
+/* Палитра: тёплый бархатный зелёный со шторы первого экрана (тон ≈105°). */
+:root{--velvet-950:#070F05;--velvet-900:#0E1B09;--velvet-800:#162810;--velvet-700:#22381A;--velvet-card:rgba(14,27,9,0.6);--velvet-card-deep:rgba(7,15,5,0.5)}
+/* Винный: кнопка «Получить доступ» первого экрана (замер: #460A0B…#520C0E…#651211, тон ≈0°). */
+:root{--wine-950:#2E0607;--wine-900:#460A0B;--wine-800:#520C0E;--wine-700:#651211;--wine-600:#7A1A16;--wine-btn:radial-gradient(ellipse at 50% 35%,#6A1513 0%,#520C0E 55%,#3A0809 100%);--wine-btn-hover:radial-gradient(ellipse at 50% 35%,#85201A 0%,#651211 55%,#460A0B 100%);--wine-section:radial-gradient(ellipse at 50% 30%,#5A0F10 0%,#460A0B 45%,#3A0809 100%)}
+body{margin:0;background:var(--velvet-900)}
 a{color:#E2C07A}a:hover{color:#F4EADB}
-.cta:hover{background:#8A2A42 !important}
+.cta:hover{background:var(--wine-btn-hover) !important}
 .plq-b:hover{filter:brightness(1.15);color:#fbecd8}
 .tile:hover{transform:translateY(-.4cqw);box-shadow:0 0 0 .22cqw rgba(240,207,160,.75),0 1cqw 2.4cqw rgba(20,6,10,.45)}
 .cta-gold:hover{background:#E2C07A !important}
 .faq-q:hover{color:#E2C07A !important}
+.secrets-coda::before{content:'';display:block;width:64px;height:1px;margin:0 auto 28px;background:#C9A35B}
+.sol-hl{font-family:'Cormorant Garamond',serif;font-variant-numeric:lining-nums;font-size:1.45em;font-weight:700;line-height:1;white-space:nowrap;color:#E2C07A}
+.sol-hl-big{font-size:2em;font-weight:600}
+.cta:focus-visible,.cta-gold:focus-visible,.faq-q:focus-visible,.faq-more:focus-visible{outline:2px solid #F0D39B;outline-offset:3px}
+.fw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}
+@media (max-width:700px){.fw-grid{grid-template-columns:minmax(0,1fr)}}
+.lib-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lib-card{display:flex;flex-direction:column;gap:14px}
+/* книжная вёрстка описаний: по ширине, последняя строка не растягивается, русские переносы (html lang="ru") */
+.lib-card p{text-align:justify;text-align-last:left;-webkit-hyphens:auto;hyphens:auto}
+.lib-card-wide{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px 40px;align-items:baseline}
+.lib-heading{display:flex;align-items:center;justify-content:center;gap:24px}
+.lib-heading::before,.lib-heading::after{content:"";flex:0 1 120px;height:1px;background:#C9A35B}
+@media (max-width:1000px){.lib-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.lib-grid{grid-template-columns:minmax(0,1fr)}.lib-card p{text-align:left}.lib-card-wide{grid-template-columns:minmax(0,1fr)}.lib-heading{gap:14px}.lib-heading::before,.lib-heading::after{flex-basis:28px}}
+/* Блок 07 «Об авторе»: раскрытая книга (вариант 3) с арочным фото (из варианта 2) */
+.av-v{max-width:1200px;margin:0 auto}
+.av3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid rgba(201,163,91,.55);border-radius:6px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.av3-page{display:flex;flex-direction:column;gap:16px;padding:56px 52px;font-size:16px;line-height:1.7}
+.av3-left{background:var(--wine-section);color:#EBDDCB;border-right:1px solid #C9A35B}
+.av3-right{display:block;background:#F4EADB;color:#3A2B2F}
+.av3-right > *+*{margin-top:16px!important}
+.av3-photo{float:right;width:220px;aspect-ratio:4/5;overflow:hidden;margin:10px 0 26px 38px;border:1px solid #C9A35B;border-radius:50% 50% 14px 14px / 40% 40% 14px 14px;box-shadow:0 0 0 8px #F4EADB,0 0 0 9px rgba(201,163,91,.6)}
+.av3-quote{position:relative;padding-top:28px}
+.av3-quote::before{content:"“";position:absolute;top:-18px;left:-6px;font-size:96px;line-height:1;color:rgba(226,192,122,.45)}
+@media (max-width:900px){
+  .av3{grid-template-columns:minmax(0,1fr)}
+  .av3-left{border-right:0;border-bottom:1px solid #C9A35B}
+  .av3-page{padding:40px 24px}
+}
+@media (max-width:520px){
+  .av3-photo{float:none;width:min(100%,280px);margin:10px auto 30px}
+}
+/* Блок 02: основной текст и раскрывающийся пример VI Жезлов */
+.manifest-lead{display:block;margin-bottom:10px;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;line-height:1.3;color:#2A1A1F}
+.mex{max-width:1200px;margin:56px auto 0}
+.mex-anim{animation:mexIn .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes mexIn{from{opacity:0;transform:translateY(24px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){.mex-anim{animation:none}}
+.mex-v p{margin:0}
+.mex-eyebrow{font-size:13px;letter-spacing:.25em;text-transform:uppercase}
+.mex-entry-title{display:block;font-family:'Cormorant Garamond',serif;font-size:clamp(34px,3.4vw,44px);font-weight:600;line-height:1.05}
+.mex-entry-keys{display:block;margin:6px 0 12px;font-family:'Cormorant Garamond',serif;font-size:24px;font-style:italic;line-height:1.3}
+.mex-entry-rest{display:block;font-size:16px;line-height:1.7}
+.mex-label{display:block;margin-bottom:6px;font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:600;line-height:1.2}
+.mex-pos{font-size:15px;line-height:1.65}
+.mex-outro{font-size:16px;line-height:1.75}
+.mex-final{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,2.6vw,34px);font-style:italic;font-weight:600;line-height:1.25}
+.mex-card{display:block;box-sizing:border-box;width:260px;height:auto;max-width:100%;box-shadow:0 24px 48px rgba(0,0,0,.4)}
+/* Пример VI Жезлов (утверждён вариант 2): винная сцена, карта в центре, позиции по сторонам */
+.mex2{display:flex;flex-direction:column;align-items:center;gap:40px;padding:64px 48px;background:var(--wine-section);border:1px solid #C9A35B;border-radius:28px;color:#EBDDCB;text-align:center}
+.mex2-head{max-width:780px;display:flex;flex-direction:column;gap:14px}
+.mex2 .mex-eyebrow,.mex2 .mex-entry-title,.mex2 .mex-label,.mex2 .mex-final{color:#E2C07A}
+.mex2 .mex-entry-keys{color:#F4EADB}
+.mex2-map{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 260px minmax(0,1fr);gap:48px;align-items:center}
+.mex2-map .mex-card{justify-self:center}
+.mex2-side{display:flex;flex-direction:column;gap:20px}
+.mex2 .mex-pos{position:relative;padding:22px 24px;background:rgba(14,6,6,.25);border:1px solid rgba(201,163,91,.45);border-radius:16px;text-align:left}
+.mex2-l .mex-pos::after,.mex2-r .mex-pos::before{content:'';position:absolute;top:50%;width:48px;height:1px;background:rgba(201,163,91,.6)}
+.mex2-l .mex-pos::after{right:-49px}
+.mex2-r .mex-pos::before{left:-49px}
+.mex2 .mex-outro{max-width:820px}
+.mex2 .mex-final{padding-top:28px;border-top:1px solid rgba(201,163,91,.45)}
+@media (max-width:900px){
+  .mex2{padding:44px 24px}
+  .mex2-map{grid-template-columns:minmax(0,1fr);gap:20px}
+  .mex2-map .mex-card{order:-1;width:min(260px,70vw)}
+  .mex2-l .mex-pos::after,.mex2-r .mex-pos::before{display:none}
+}
+@media (max-width:520px){.mex2{padding:32px 20px;border-radius:20px}}
+/* Блок 08 «Новое Солнце» */
+.ns-v{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:40px}
+.ns-v p,.ns-v h2,.ns-v h3{margin:0}
+/* Платёжное окно */
+/* Блок 08, вариант 5 */
+.ns5{max-width:1080px;margin:0 auto;font-family:Manrope,system-ui,sans-serif;color:#F4EADB}
+.ns5-head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.ns5-head h2{margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:68px;line-height:1;color:#F4EADB}
+.ns5-head h2 em{color:#E2C07A}
+.ns5-sub{margin:0;font-family:'Cormorant Garamond',serif;font-size:24px;color:#E2C07A}
+.ns5-intro{margin:6px 0 0;max-width:640px;font-size:16px;line-height:1.6;color:#E9DDC8}
+.ns5-cards{margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1.5px solid #C9A35B;border-radius:28px;overflow:hidden}
+.ns5-card{padding:40px 44px;display:flex;flex-direction:column;gap:14px;text-align:left}
+.ns5-card h3{margin:0;font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:600;line-height:1.05}
+.ns5-card p{margin:0;font-size:15px;line-height:1.6}
+.ns5-sub-card{background:#F4EADB;color:#2A1A1F}
+.ns5-sub-card h3,.ns5-sub-card .ns5-new{color:#651211}
+.ns5-combo{background:#520C0E linear-gradient(160deg,#6A1214 0%,#520C0E 70%);color:#F4EADB}
+.ns5-combo .ns5-new{color:#E2C07A}
+.ns5-sep{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ns5-tag{display:block;margin-top:6px;font-size:20px;font-style:italic;font-weight:500;color:#E9DDC8}
+.ns5-card .ns5-price{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:14px;row-gap:2px;margin:4px 0 2px}
+.ns5-new{font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:600;line-height:1;white-space:nowrap}
+.ns5-per,.ns5-was{font-size:15px;opacity:.85}
+.ns5-was s{white-space:nowrap}
+.ns5-card .ns5-note{font-size:14px;font-weight:700;line-height:1.5;color:#F0D39B}
+.ns5-buy{margin-top:auto;width:100%;min-height:58px;padding:16px 24px;border-radius:999px;cursor:pointer;font-family:Manrope,sans-serif;font-size:15px;font-weight:700;letter-spacing:.1em;transition:filter .3s ease,transform .3s ease}
+.ns5-sub-card .ns5-buy{border:1px solid #520C0E;background:var(--wine-btn);color:#F4EADB}
+.ns5-combo .ns5-buy{border:1px solid #C9A35B;background:#F4EADB;color:#520C0E}
+.ns5-buy:hover{filter:brightness(1.12)}
+.ns5-buy:focus-visible{outline:2px solid #C9A35B;outline-offset:3px}
+.ns5-terms{margin-top:28px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.ns5-terms p{margin:0}
+.ns5-auto{font-size:16px;line-height:1.6;color:#F4EADB}
+.ns5-save{display:block;margin-top:6px;font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1.2;color:#E2C07A}
+.ns5-date{margin-top:14px;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;letter-spacing:.04em;color:#E2C07A}
+.ns5-bar{margin:0 .35em;opacity:.7}
+.ns5-open{max-width:760px;font-size:15px;line-height:1.65;color:#E9DDC8}
+.ns5-gift{margin-top:32px;padding:30px 36px 32px;background:#F4EADB;border:1.5px solid #C9A35B;border-radius:28px;color:#2A1A1F;text-align:center;display:flex;flex-direction:column;gap:18px}
+.ns5-gift h3{margin:0;font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:600;line-height:1.1;color:#651211}
+.ns5-pros{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ns5-pro{padding:14px 12px;border:1px solid rgba(101,18,17,.45);border-radius:14px;font-size:17px;color:#2A1A1F}
+.ns5-pro::before{content:'✦ ';color:#651211}
+.ns5-gift p{margin:0 auto;max-width:760px;font-size:15px;line-height:1.6;color:#3A2B2F}
+@media (max-width:960px){.ns5-card{padding:32px 28px}.ns5-new{font-size:54px}.ns5-card h3{font-size:38px}}
+@media (max-width:699px){
+.ns5-head h2{font-size:48px}.ns5-sub{font-size:20px}
+.ns5-cards{grid-template-columns:minmax(0,1fr);border-radius:24px}
+.ns5-card{padding:30px 22px}.ns5-card h3{font-size:36px}.ns5-new{font-size:50px}
+.ns5-save{font-size:26px}.ns5-date{font-size:22px}
+.ns5-gift{padding:26px 18px;border-radius:24px}.ns5-gift h3{font-size:30px}
+.ns5-pros{grid-template-columns:minmax(0,1fr);gap:10px}
+}
+/* окна оплаты: выбранный тариф */
+.pay-tariff{margin:-4px 0 4px;font-size:15px;line-height:1.5;color:#E9DDC8}
+.pay-tariff [data-tariff-name]{font-weight:700;color:#F4EADB}
+.pay-tariff [data-tariff-price]{color:#E2C07A}
+.pay-note{margin:0;font-size:15px;line-height:1.6;color:#E9DDC8}
+.pay-ok{margin-top:6px;min-height:52px;border:1px solid #C9A35B;border-radius:999px;background:var(--wine-btn);color:#F4EADB;cursor:pointer;font-family:Manrope,sans-serif;font-size:15px;font-weight:700;letter-spacing:.08em}
+.pay-ok:focus-visible{outline:2px solid #F0D39B;outline-offset:3px}
+/* варианты 1–4 «Нового Солнца» — только для сравнения оформления */
+.pay{max-width:min(92vw,480px);width:100%;padding:0;border:1px solid #C9A35B;border-radius:24px;background:var(--velvet-900);color:#F4EADB;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.pay::backdrop{background:rgba(7,15,5,.72);backdrop-filter:blur(3px)}
+.pay-box{position:relative;display:flex;flex-direction:column;gap:14px;padding:44px 32px 32px;font-family:Manrope,system-ui,sans-serif}
+.pay-title{margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;line-height:1.1;color:#F4EADB}
+.pay-x{position:absolute;top:12px;right:14px;width:40px;height:40px;border:0;border-radius:999px;background:transparent;cursor:pointer;font-size:26px;line-height:1;color:#E2C07A}
+.pay-opt{display:flex;flex-direction:column;gap:4px;padding:18px 22px;border:1px solid rgba(201,163,91,.6);border-radius:16px;text-decoration:none;color:#F4EADB;background:rgba(70,10,11,.45)}
+.pay-opt[href]:hover,.pay-opt[href]:focus-visible{background:var(--wine-800);border-color:#C9A35B}
+.pay-opt[aria-disabled="true"]{opacity:.7;cursor:not-allowed}
+.pay-opt-t{font-size:16px;font-weight:700}
+.pay-opt-s{font-size:13px;color:#C9BEAA}
+.pay-opt-s:empty{display:none}
+.pay-x:focus-visible,.pay-opt:focus-visible{outline:2px solid #F0D39B;outline-offset:3px}
+/* Блок «Отзывы» */
+.rv-wrap{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+.rv-title{margin:0;text-align:center;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(40px,4.6vw,60px);line-height:1}
+/* Отзывы, вариант 4: компактные карточки и окно-слайдер в стиле личной книги */
+.rv4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:20px}
+.rv4-card{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:230px;margin:0;padding:28px 26px 24px;background:#FFFDF8;border:1px solid #C9A35B;border-radius:20px;cursor:pointer;text-align:left;font:inherit;color:#2A1A1F;transition:background-color .35s ease,color .35s ease,transform .35s ease,box-shadow .35s ease}
+.rv4-q{display:block;height:30px;font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:600;line-height:.75;color:#C9A35B;transition:color .35s ease}
+.rv4-name{margin-top:14px;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;line-height:1.15}
+.rv4-cat{font-size:12px;letter-spacing:.14em;text-transform:uppercase;line-height:1.4;color:var(--wine-700);transition:color .35s ease}
+.rv4-read{margin-top:auto;padding-top:18px;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;letter-spacing:.03em;color:var(--wine-700);transition:color .35s ease}
+.rv4-read svg{transition:transform .35s ease}
+.rv4-card:hover,.rv4-card:focus-visible{background:var(--wine-800);color:#F4EADB;transform:translateY(-3px);box-shadow:0 18px 36px rgba(42,26,31,.22)}
+.rv4-card:hover .rv4-cat,.rv4-card:hover .rv4-read,.rv4-card:hover .rv4-q,.rv4-card:focus-visible .rv4-cat,.rv4-card:focus-visible .rv4-read,.rv4-card:focus-visible .rv4-q{color:#E2C07A}
+.rv4-card:hover .rv4-read svg,.rv4-card:focus-visible .rv4-read svg{transform:translateX(4px)}
+.rv4-card:focus-visible{outline:2px solid #C9A35B;outline-offset:4px}
+.rv4-frag,.rv4-more,.rv4-line{display:none}
+@media (min-width:901px){.rv4-card{background:var(--velvet-900);color:#F4EADB;transition:border-color .35s ease,box-shadow .35s ease}.rv4-q{color:#C9A35B}.rv4-name{color:#F4EADB}.rv4-cat,.rv4-read{color:#E2C07A}.rv4-card:hover,.rv4-card:focus-visible{background:var(--velvet-900);border-color:#E8CC8A;transform:none;box-shadow:0 0 0 1px rgba(226,192,122,.45),0 10px 28px rgba(201,163,91,.16)}.rv4-card:hover .rv4-q,.rv4-card:focus-visible .rv4-q{color:#C9A35B}} /* .rv4- десктоп: тёмно-зелёные карточки */
+html.rv-lock{overflow:hidden}
+.rvd{box-sizing:border-box;width:min(800px,calc(100vw - 24px));height:fit-content;max-width:none;max-height:88svh;margin:auto;padding:0;overflow:hidden;background:#F4EADB;border:1px solid #C9A35B;border-radius:20px;box-shadow:0 30px 70px rgba(7,15,5,.4);color:#2A1A1F;font-family:Manrope,system-ui,sans-serif}
+.rvd[open]{animation:rvdIn .3s ease}
+.rvd::backdrop{background:rgba(7,15,5,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.rvd[open]::backdrop{animation:rvdFade .3s ease}
+@keyframes rvdIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes rvdFade{from{opacity:0}to{opacity:1}}
+.rvd-box{--rvd-nav:80px;position:relative;display:flex;flex-direction:column;max-height:calc(88svh - 2px)}
+.rvd-close{position:absolute;top:12px;right:14px;z-index:2;width:44px;height:44px;border:0;border-radius:999px;background:transparent;cursor:pointer;font-size:30px;line-height:1;color:#E2C07A;transition:background-color .25s ease}
+.rvd-close:hover{background:rgba(226,192,122,.14)}
+.rvd-track{flex:0 1 auto;min-height:0;display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;transition:height .35s ease}
+.rvd-track::-webkit-scrollbar{display:none}
+.rvd-slide{box-sizing:border-box;flex:0 0 100%;min-width:0;max-height:calc(88svh - 2px - var(--rvd-nav));display:flex;flex-direction:column;scroll-snap-align:start;scroll-snap-stop:always}
+.rvd-head{flex:none;display:flex;align-items:center;gap:22px;padding:30px 76px 28px 40px;background-color:var(--wine-800);background-image:var(--wine-section)}
+.rvd-q{flex:none;height:44px;margin-top:16px;font-family:'Cormorant Garamond',serif;font-size:88px;font-weight:600;line-height:.7;color:#C9A35B}
+.rvd-line{flex:none;align-self:stretch;width:1px;min-height:48px;background:#C9A35B}
+.rvd-who{min-width:0;display:flex;flex-direction:column;gap:8px}
+.rvd-name{margin:0;font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;line-height:1.1;color:#F4EADB}
+.rvd-cat{margin:0;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#E2C07A}
+.rvd-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;background:#F4EADB}
+.rvd-text{flex:1 1 auto;min-height:0;padding:28px 44px 24px;overflow-y:auto;overscroll-behavior-y:contain;font-size:17px;line-height:1.75;color:#2A1A1F}
+.rvd-text p{margin:0 0 1em}
+.rvd-text p:last-child{margin-bottom:0}
+.rvd-text:focus-visible{outline:2px solid #C9A35B;outline-offset:-6px;border-radius:10px}
+.rvd-nav{box-sizing:border-box;flex:none;height:var(--rvd-nav);display:flex;align-items:center;justify-content:center;gap:22px;margin:0 44px;border-top:1px solid #C9A35B;background:#F4EADB}
+.rvd-arrow{width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #C9A35B;border-radius:999px;background:transparent;cursor:pointer;color:var(--wine-700);transition:background-color .3s ease,color .3s ease}
+.rvd-arrow:hover:not(:disabled){background:var(--wine-800);color:#E2C07A}
+.rvd-arrow:disabled{opacity:.35;cursor:default}
+.rvd-count{min-width:64px;text-align:center;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;font-variant-numeric:lining-nums;color:var(--wine-700)}
+@media (max-width:600px){
+  .rvd{width:calc(100vw - 28px);border-radius:16px}
+  .rvd-box{--rvd-nav:76px}
+  .rvd-close{top:6px;right:6px}
+  .rvd-head{gap:14px;padding:20px 54px 18px 20px}
+  .rvd-q{height:32px;margin-top:12px;font-size:64px}
+  .rvd-line{min-height:40px}
+  .rvd-who{gap:6px}
+  .rvd-name{font-size:24px}
+  .rvd-cat{font-size:10.5px;letter-spacing:.2em}
+  .rvd-text{padding:20px 20px 18px;font-size:16px;line-height:1.7}
+  .rvd-nav{margin:0 20px;gap:16px}
+  .rvd-arrow{width:44px;height:44px}
+}
+.rvd-close:focus-visible,.rvd-arrow:focus-visible{outline:2px solid #C9A35B;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  .rvd[open],.rvd[open]::backdrop{animation:none}
+  .rvd-track{scroll-behavior:auto;transition:none}
+  .rv4-card,.rv4-read svg{transition:none}
+  .rv4-card:hover,.rv4-card:focus-visible{transform:none}
+}
+@media (max-width:900px){.rv4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){
+  .rv4{gap:12px}
+  .rv4-card{min-height:200px;padding:22px 16px 18px}
+  .rv4-name{font-size:20px}
+  .rv4-cat{font-size:10.5px;letter-spacing:.08em}
+  .rv4-read{font-size:13px}
+}
+/* Отзывы, вариант 4 — телефон и планшет: карточка на всю ширину с началом отзыва */
+@media (max-width:900px){
+  .rv4{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:16px}
+  .rv4-card{min-height:0;gap:0;padding:22px 22px 20px;background:#FFFDF8;border-radius:20px}
+  .rv4-card:hover,.rv4-card:focus-visible{background:#FFFDF8;color:#2A1A1F;transform:none;box-shadow:none}
+  .rv4-card:hover .rv4-q,.rv4-card:focus-visible .rv4-q{color:#C9A35B}
+  .rv4-card:hover .rv4-cat,.rv4-card:hover .rv4-more,.rv4-card:focus-visible .rv4-cat,.rv4-card:focus-visible .rv4-more{color:var(--wine-700)}
+  .rv4-q{order:1;height:26px;font-size:64px}
+  .rv4-frag{order:2;display:flex;flex-direction:column;gap:.55em;align-self:stretch;margin-top:12px;max-height:calc(16px * 1.6 * 7);overflow:hidden;font-size:16px;line-height:1.6;color:#2A1A1F}
+  .rv4-frag.rv4-clip{-webkit-mask-image:linear-gradient(180deg,#000 50%,transparent);mask-image:linear-gradient(180deg,#000 50%,transparent)}
+  .rv4-more{order:3;display:inline-block;margin-top:12px;padding-bottom:2px;border-bottom:1px solid #C9A35B;font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--wine-700)}
+  .rv4-line{order:4;display:block;align-self:stretch;height:1px;margin:18px 0 14px;background:rgba(201,163,91,.6)}
+  .rv4-name{order:5;margin-top:0;font-size:22px}
+  .rv4-cat{order:6;margin-top:4px;font-size:12px;letter-spacing:.12em}
+  .rv4-read{display:none}
+}
+.snd{--snd-r:20px;--snd-s:52px;position:fixed;right:var(--snd-r);bottom:calc(var(--snd-r) + env(safe-area-inset-bottom, 0px));z-index:60;box-sizing:border-box;width:var(--snd-s);height:var(--snd-s);padding:0;display:flex;align-items:center;justify-content:center;border:1px solid #C9A35B;border-radius:50%;background-color:var(--wine-800);background-image:var(--wine-btn);color:#E2C07A;cursor:pointer;box-shadow:0 8px 22px rgba(7,15,5,.35);transition:transform .3s ease,box-shadow .3s ease}
+.snd svg{width:22px;height:22px;flex:none;transition:transform .3s ease}
+.snd:hover{box-shadow:0 0 0 4px rgba(201,163,91,.22),0 8px 22px rgba(7,15,5,.35)}
+.snd:focus-visible{outline:2px solid #E2C07A;outline-offset:3px}
+.snd .snd-ic-off,.snd.snd-muted .snd-ic-on{display:none}
+.snd.snd-muted .snd-ic-off{display:block}
+.snd{transform:translateY(var(--snd-y,0px))}
+.snd.snd-tuck{transform:translate(calc(var(--snd-r) + var(--snd-s) - 24px),var(--snd-y,0px))}
+.snd.snd-tuck svg{transform:translateX(calc(12px - var(--snd-s) / 2))}
+@media (max-width:900px){.snd,.snd.snd-tuck{--snd-s:44px;top:9px;right:56px;bottom:auto;z-index:61;border:0;background:transparent;box-shadow:none;color:#E2C07A;transform:none}.snd.snd-tuck svg{transform:none}.snd:hover{box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.snd,.snd svg{transition:none}}
+.ex-grid{width:100%;margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:left}
+.ex-card{padding:22px 24px;background:#FFFFFF;border:1px solid #D8C6A4;border-radius:18px;display:flex;flex-direction:column;gap:10px}
+.ex-card h3{margin:0;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;line-height:1.15}
+.ex-card p{margin:0;font-size:14px;line-height:1.55;color:#3A2B2F}
+.ex-card .ex-link{margin-top:auto;text-decoration:none;font-size:14px;font-weight:600;color:var(--wine-700)}
+.ex-dark{background:var(--velvet-800);border-color:var(--velvet-800);color:#F4EADB}
+.ex-dark p{color:#E9DDC8}
+.ex-dark .ex-link{color:#E2C07A}
+.ex-card .ex-link:focus-visible{outline:2px solid #C9A35B;outline-offset:3px}
+@media (max-width:600px){.ex-grid{grid-template-columns:minmax(0,1fr)}}
+.more-btn{background:transparent;border:1.5px solid var(--wine-700);color:var(--wine-700);transition:background-color .3s ease,border-color .3s ease,color .3s ease}
+.more-btn:hover,.more-btn:focus-visible{background:var(--wine-800);border-color:var(--wine-800);color:#F4EADB}
+.manifest-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px 72px;align-items:start}
+.manifest-left,.manifest-right{display:flex;flex-direction:column;gap:20px}
+.manifest-right{gap:18px;font-size:16px;line-height:1.7;color:#3A2B2F}
+@media (max-width:900px){.manifest-grid{grid-template-columns:minmax(0,1fr);gap:32px}}
 </style>
-<style>html{scroll-behavior:smooth;scroll-padding-top:72px}img{max-width:100%}</style>
+<style>html{scroll-behavior:smooth;scroll-padding-top:calc(66 * min(100vw / 1672, 100svh / 941) + 1px)}img{max-width:100%}@media (max-width:900px){html{scroll-padding-top:62px}}</style>
+<style>
+/* Шапка и первый экран по референсу заказчицы (1672×941).
+   1 единица --u = 1 px референса; масштаб — по ширине, а в низком окне — по высоте,
+   чтобы нижняя полоса первого экрана всегда помещалась в окно. */
+.hdr,.hero{--u:min(calc(100cqw / 1672),calc(100svh / 941));font-family:'EB Garamond',Georgia,serif}
+.hdr{position:sticky;top:0;z-index:10;box-sizing:border-box;height:calc(66 * var(--u));margin-bottom:calc(-66 * var(--u));border-bottom:calc(2 * var(--u)) solid #A8914C;box-shadow:0 1px 0 rgba(0,0,0,.85);background:rgba(9,15,7,.62);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.hdr-menu{display:contents}.hdr-burger,.hero-m-sub,.hero-m-more,.hero-m-art,.hero-m-intro{display:none}
+.hdr>*,.hdr-menu>*{position:absolute;top:calc(32 * var(--u));transform:translateY(-50%)}
+.hdr-logo{left:calc(62 * var(--u));top:calc(30.2 * var(--u));font-size:calc(24.7 * var(--u));font-weight:500;letter-spacing:.09em;white-space:nowrap;text-decoration:none;cursor:pointer;color:#E7C789}
+.hdr-logo:hover{color:#F0D39B}
+.hdr .hdr-nav{left:50%;transform:translate(-50%,-50%);display:flex;gap:calc(46 * var(--u))}
+.hdr-nav a{font-size:calc(20.2 * var(--u));font-weight:500;white-space:nowrap;text-decoration:none;color:#F1E4CC}
+.hdr-nav a[href]:hover{color:#E2C07A}
+.hdr-cta{right:calc(62 * var(--u));width:calc(197 * var(--u));height:calc(46 * var(--u));box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:max(1px,calc(1.5 * var(--u))) solid #C9A35B;border-radius:999px;background:radial-gradient(ellipse at 50% 40%,#6E1A1E 0%,#4E0D12 100%);font-size:calc(21 * var(--u));font-weight:500;white-space:nowrap;text-decoration:none;color:#F0D9A6}
+.hdr-cta:hover{filter:brightness(1.2);color:#F0D9A6}
+.hdr svg,.hero svg{display:block;width:100%;height:auto}
+/* assets/hero-bg.webp — ВРЕМЕННЫЙ фон (референс с затёртыми надписями, tools/make-temp-bg.js); заменить на чистую иллюстрацию заказчицы под тем же именем */
+.hero{position:relative;overflow:hidden;height:calc(941 * var(--u));background:#0A1208 url(assets/hero-bg.webp) center bottom / 100% auto no-repeat}
+.hero>*{position:absolute;margin:0}
+.hero .hero-orn{left:calc(102 * var(--u));top:calc(94 * var(--u));width:calc(235 * var(--u))}
+.hero-title{font-family:'Cormorant Garamond',Georgia,serif;left:calc(80 * var(--u));top:calc(124 * var(--u));font-size:calc(120 * var(--u));font-weight:300;line-height:calc(92 * var(--u));letter-spacing:.05em;word-spacing:-.1em;white-space:nowrap;color:#EBC98A;background:linear-gradient(180deg,#FBEBC6 0%,#ECCB8E 45%,#C99A57 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-title span{display:block;width:max-content}.hero-title span+span{margin:calc(5 * var(--u)) 0 0 calc(-6 * var(--u));letter-spacing:.045em}
+.hero-copy{left:calc(92 * var(--u));top:calc(326 * var(--u));width:calc(560 * var(--u));display:flex;flex-direction:column;align-items:flex-start}
+:where(.hero-copy p){margin:0;text-wrap:pretty}
+.hero-tagline{max-width:calc(505 * var(--u));font-size:calc(27 * var(--u));font-weight:500;line-height:calc(33 * var(--u));letter-spacing:.015em;color:#E7C789}
+.hero-date{margin-top:calc(18 * var(--u));display:inline-flex;align-items:center;gap:calc(14 * var(--u));padding:calc(6 * var(--u)) calc(24 * var(--u)) calc(7 * var(--u));border:max(1px,calc(1.4 * var(--u))) solid #C9A35B;border-radius:999px;background:rgba(70,10,11,.6);box-shadow:0 0 calc(18 * var(--u)) rgba(201,163,91,.2);font-size:calc(25 * var(--u));font-weight:600;line-height:1.2;letter-spacing:.08em;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;color:#F0D39B}
+.hero-date-sep{font-weight:400;color:#C9A35B}
+.hero-lead{margin-top:calc(28 * var(--u));font-size:calc(21.5 * var(--u));font-weight:500;line-height:calc(30 * var(--u));color:#F3E7D3}
+.hero-rule{display:block;flex:none;margin:calc(13 * var(--u)) 0 calc(12 * var(--u));width:calc(68 * var(--u));height:max(1px,calc(1.2 * var(--u)));background:#C9A35B}
+.hero-sub{font-size:calc(21 * var(--u));font-style:italic;font-weight:400;line-height:calc(29 * var(--u));color:#EEDDB8}
+.hero-cta,.hero-more{top:calc(740 * var(--u));height:calc(66 * var(--u));box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:max(1px,calc(1.6 * var(--u))) solid #C9A35B;border-radius:999px;font-weight:500;letter-spacing:.03em;white-space:nowrap;text-decoration:none;color:#F0D39B}
+.hero-cta{left:calc(89 * var(--u));width:calc(316 * var(--u));font-size:calc(20.5 * var(--u));background:radial-gradient(ellipse at 50% 35%,#741821 0%,#5A0F16 55%,#3E080D 100%);box-shadow:0 calc(6 * var(--u)) calc(18 * var(--u)) rgba(0,0,0,.45)}
+.hero-more{left:calc(425 * var(--u));width:calc(292 * var(--u));gap:calc(22 * var(--u));font-size:calc(15.8 * var(--u));background:rgba(4,7,3,.82)}
+.hero-more svg{width:calc(21 * var(--u));color:#E2B868}
+.hero-cta:hover{filter:brightness(1.2);color:#F0D39B}.hero-more:hover{background:rgba(30,24,10,.9);color:#F0D39B}
+.hdr a:focus-visible,.hero a:focus-visible{outline:2px solid #F0D39B;outline-offset:3px}
+.hero-strip{left:0;right:0;bottom:calc(60 * var(--u));height:calc(40 * var(--u));padding:0;list-style:none}
+.hero-strip li{position:absolute;top:0;height:100%;display:flex;align-items:center;color:#E9C77E}
+.hero-strip li+li::before{content:'';position:absolute;top:calc(8 * var(--u));height:calc(30 * var(--u));width:max(1px,calc(1.4 * var(--u)));background:#C9A35B}
+.hero-strip svg{flex:none}
+.hero-strip .lbl{position:absolute;white-space:nowrap;font-size:calc(20.1 * var(--u));font-weight:500;color:#F1DDB0}
+.hero-strip li:nth-child(1){left:calc(79 * var(--u))}.hero-strip li:nth-child(1) svg{width:calc(48 * var(--u))}.hero-strip li:nth-child(1) .lbl{left:calc(58 * var(--u))}
+.hero-strip li:nth-child(2){left:calc(308 * var(--u))}.hero-strip li:nth-child(2) svg{width:calc(30 * var(--u))}.hero-strip li:nth-child(2) .lbl{left:calc(50 * var(--u))}.hero-strip li:nth-child(2)::before{left:calc(-38 * var(--u))}
+.hero-strip li:nth-child(3){left:calc(565 * var(--u))}.hero-strip li:nth-child(3) svg{width:calc(39 * var(--u))}.hero-strip li:nth-child(3) .lbl{left:calc(59 * var(--u))}.hero-strip li:nth-child(3)::before{left:calc(-36 * var(--u))}
+.hero-strip li:nth-child(4){left:calc(869 * var(--u))}.hero-strip li:nth-child(4) svg{width:calc(43 * var(--u))}.hero-strip li:nth-child(4) .lbl{left:calc(64 * var(--u))}.hero-strip li:nth-child(4)::before{left:calc(-37 * var(--u))}
+/* ===== Телефоны и планшеты (до 900 px): компактная шапка с бургер-меню, вертикальный первый экран ===== */
+@media (max-width:900px){
+.hdr{height:62px;margin-bottom:0;padding:0 6px 0 16px;display:flex;align-items:center;border-bottom:1px solid #C9A35B;background:rgba(11,21,9,.97)}
+.hdr>*,.hdr-menu>*,.hdr .hdr-nav{position:static;transform:none}
+.hdr-logo{margin-right:auto;display:flex;align-items:center;min-height:44px;font-size:18px;letter-spacing:.09em}
+.hdr-burger{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:44px;height:44px;margin-left:52px;padding:0;border:0;border-radius:999px;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hdr-burger span{display:block;width:24px;height:1.5px;border-radius:1px;background:#E2C07A;transition:transform .3s ease,opacity .2s ease}
+.hdr-open .hdr-burger span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.hdr-open .hdr-burger span:nth-child(2){opacity:0}
+.hdr-open .hdr-burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.hdr-burger:focus-visible{outline:2px solid #F0D39B;outline-offset:2px}
+.hdr-menu{position:absolute;top:calc(100% + 1px);left:0;right:0;display:flex;flex-direction:column;align-items:center;max-height:calc(100svh - 62px);overflow-y:auto;box-sizing:border-box;padding:8px 24px 28px;border-bottom:1px solid #C9A35B;background:radial-gradient(ellipse at 50% 0%,#162810 0%,#0B1509 80%);box-shadow:0 24px 40px rgba(0,0,0,.45);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
+.hdr-open .hdr-menu{visibility:visible;opacity:1;transform:none;transition:opacity .25s ease,transform .25s ease}
+.hdr .hdr-nav{width:100%;max-width:420px;display:flex;flex-direction:column;gap:0}
+.hdr-nav a{display:flex;align-items:center;justify-content:center;min-height:54px;border-bottom:1px solid rgba(201,163,91,.25);font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:500;letter-spacing:.02em;color:#F1E4CC}
+.hdr-cta{width:100%;max-width:340px;height:54px;margin-top:22px;border-width:1px;font-size:17px;letter-spacing:.04em}
+.hero{height:auto;display:flex;flex-direction:column;align-items:center;padding:28px 0 52px;background:#020C02;text-align:center}
+.hero>*,.hero .hero-orn,.hero-copy>*{position:relative;inset:auto;z-index:1}
+.hero-copy{display:contents}
+.hero .hero-orn{order:1;width:180px}
+.hero-title{order:2;margin-top:14px;font-size:clamp(42px,13.5cqw,72px);line-height:.98;text-align:center}
+.hero-title span{width:auto}.hero-title span+span{margin:4px 0 0}
+.hero-tagline{order:3;max-width:min(360px,calc(100% - 40px));margin-top:14px;font-size:19px;line-height:1.3;text-align:center}
+.hero-date{order:4;margin-top:18px;gap:12px;padding:8px 20px 9px;border-width:1px;box-shadow:0 0 18px rgba(201,163,91,.2);font-size:17px}
+.hero-rule,.hero-sub,.hero-more{display:none}
+.hero-m-sub{order:5;display:flex;flex-direction:column;gap:6px;max-width:min(360px,calc(100% - 40px));margin-top:20px}
+.hero-m-sub p{margin:0;font-size:17px;font-style:italic;line-height:1.45;text-wrap:pretty;color:#EEDDB8}
+.hero-cta{order:6;width:min(300px,calc(100% - 40px));height:54px;margin-top:24px;border-width:1px;box-shadow:0 6px 18px rgba(0,0,0,.45);font-size:17px}
+.hero-m-more{order:7;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;padding:0 14px;font-size:17px;font-weight:500;letter-spacing:.03em;text-decoration:none;color:#E7C789}
+.hero-m-more svg{width:13px;height:15px;display:block}
+.hero-m-more:hover{color:#F0D39B}
+.hero-m-more:focus-visible{outline:2px solid #F0D39B;outline-offset:3px}
+/* вертикальный фон: текст занимает только верхнюю, свободную тёмно-зелёную часть (до 36% высоты картинки) */
+.hero .hero-m-art{order:8;z-index:0;display:block;width:100%;aspect-ratio:941/1672;margin-top:calc(-0.36 * 100cqw * 1672 / 941);background:url(assets/hero-mobile.webp) center top / 100% 100% no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%);mask-image:linear-gradient(180deg,transparent 0,#000 16%);pointer-events:none}
+.hero-m-intro{order:9;display:block;width:180px;margin-top:40px}
+.hero-lead{order:10;max-width:min(560px,calc(100% - 40px));margin-top:18px;font-size:18px;line-height:1.55;text-align:center}
+.hero .hero-strip{order:11;height:auto;width:calc(100% - 40px);max-width:560px;margin-top:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hero-strip li:nth-child(n){position:relative;left:auto;top:auto;height:auto;flex-direction:column;justify-content:center;gap:10px;padding:16px 8px;border:1px solid rgba(201,163,91,.45);border-radius:14px}
+.hero-strip li+li::before{display:none}
+.hero-strip li:nth-child(n) svg{width:30px;height:auto}
+.hero-strip li:nth-child(n) .lbl{position:static;white-space:normal;font-size:16px;line-height:1.25}
+}
+</style>
 </head>
 <body>
 <div id="app">
-<div style="font-family: Manrope, system-ui, sans-serif; color: #F4EADB; background: #15291F; min-width: 0">
+<div style="font-family: Manrope, system-ui, sans-serif; color: #F4EADB; background: var(--velvet-900); min-width: 0; container-type: inline-size">
 
 <!-- NAV -->
-<header style="position: sticky; top: 0; z-index: 10; background: rgba(21,41,31,0.94); border-bottom: 1px solid rgba(201,163,91,0.35)">
-<div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<div style="font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; letter-spacing: 0.12em; color: #E2C07A">DEL’ SOL’ TAROT</div>
-<nav style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px">
-<a href="#library" style="text-decoration: none">Библиотека</a>
-<a href="#secrets" style="text-decoration: none">Секреты</a>
-<a href="#author" style="text-decoration: none">Об авторе</a>
-<a href="#price" style="text-decoration: none">Стоимость</a>
-<a href="#faq" style="text-decoration: none">Вопросы</a>
+<header class="hdr">
+<a class="hdr-logo" href="#top" aria-label="DEL’ SOL’ TAROT — наверх">DEL’ SOL’ TAROT</a>
+<div class="hdr-menu" id="hdr-menu">
+<nav class="hdr-nav" aria-label="Основное меню">
+<a href="#library">Библиотека</a>
+<a href="#secrets">Секреты</a>
+<a href="#author">Об авторе</a>
+<a href="#price">Стоимость</a>
+<a href="#faq">Вопросы</a>
 </nav>
-<div style="display: flex; gap: 10px">
-<a href="#price" class="cta" style="text-decoration: none; padding: 10px 18px; background: #6E1F33; border: 1px solid #C9A35B; border-radius: 999px; font-size: 14px; color: #F4EADB">Получить доступ</a>
+<a href="#price" class="hdr-cta">Получить доступ</a>
 </div>
-</div>
+<button type="button" class="hdr-burger" aria-expanded="false" aria-controls="hdr-menu" aria-label="Открыть меню"><span></span><span></span><span></span></button>
 </header>
 
-<!-- 1. HERO (2 варианта) -->
-<div style="position: relative">
-<div style="position: absolute; top: 16px; right: 16px; z-index: 5; display: flex; align-items: center; gap: 4px; padding: 4px; background: rgba(42,26,31,0.85); border-radius: 999px; font-size: 12px">
-<span style="padding: 0 8px; color: #E2C07A">Вариант</span>
-<template data-for="hvBtns" data-as="b">
-<button data-on="b.pick" aria-label="{{ b.aria }}" style="width: 28px; height: 28px; border-radius: 999px; border: none; cursor: pointer; font-family: Manrope, sans-serif; font-size: 12px; font-weight: 700; background: {{ b.bg }}; color: {{ b.fg }}">{{ b.n }}</button>
-</template>
+<!-- 1. HERO -->
+<section class="hero" id="top">
+<svg class="hero-orn" aria-hidden="true" viewBox="0 0 248 28" fill="#D9B46C"><rect x="0" y="13.4" width="248" height="1.2"/><path d="M123 0l3.4 10.6L136 14l-9.6 3.4L123 28l-3.4-10.6L110 14l9.6-3.4z"/></svg>
+<h1 class="hero-title"><span>DEL’ SOL’</span><span>TAROT</span></h1>
+<div class="hero-copy">
+<p class="hero-tagline">Авторская платформа для глубокого изучения системы Таро</p>
+<time class="hero-date" datetime="2027-01-17T17:17+03:00">17.01.2027 <span class="hero-date-sep">|</span> 17:17 МСК</time>
+<p class="hero-lead">Я приглашаю вас в глубокую трансформацию через знания, которые освобождают вас от иллюзий и открывают двери в огромный потрясающий мир, где вы способны выбирать и создавать свою собственную жизнь!</p>
+<span class="hero-rule" aria-hidden="true"></span>
+<p class="hero-sub">78 карт. Тысячи символов. Миллионы комбинаций. Бесконечное количество взаимосвязей. И четкая система, позволяющая в этом разобраться раз и навсегда.</p>
 </div>
-<div data-if="hv1" style="display: contents">
-<section style="position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 0%, #2C5141 0%, #15291F 70%); padding: 96px 24px 88px">
-<svg aria-hidden="true" width="560" height="560" viewBox="0 0 200 200" style="position: absolute; left: 50%; top: -150px; transform: translateX(-50%); opacity: 0.18">
-<g fill="none" stroke="#E2C07A" stroke-width="0.6"><circle cx="100" cy="100" r="34"></circle><circle cx="100" cy="100" r="40"></circle><circle cx="100" cy="100" r="92"></circle>
-<path d="M100 8 L104 60 L100 66 L96 60 Z M100 192 L104 140 L100 134 L96 140 Z M8 100 L60 96 L66 100 L60 104 Z M192 100 L140 96 L134 100 L140 104 Z M35 35 L72 66 L66 72 Z M165 35 L128 66 L134 72 Z M35 165 L72 134 L66 128 Z M165 165 L128 134 L134 128 Z"></path></g>
-</svg>
-<div style="position: relative; max-width: 920px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px">
-<div style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1px solid rgba(226,192,122,0.6); border-radius: 999px; font-size: 13px; letter-spacing: 0.04em; color: #E2C07A">✦ Предложение «Новое Солнце»: 4 888 ₽ / мес вместо 7 777 ₽</div>
-<p style="margin: 0; font-size: 14px; letter-spacing: 0.3em; text-transform: uppercase; color: #C9A35B">Авторская платформа для изучения Таро</p>
-<h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(52px, 8vw, 104px); line-height: 0.95; letter-spacing: 0.04em; color: #F4EADB">DEL’ SOL’ <span style="font-style: italic; color: #E2C07A">TAROT</span></h1>
-<p style="margin: 0; max-width: 720px; font-size: 19px; line-height: 1.6; color: #E9DDC8">Большая библиотека знаний, видеоуроков, практических материалов и авторских наработок на основе моего более чем 17-летнего опыта работы с Таро. Всё необходимое для глубокого понимания системы — в одном пространстве.</p>
-<p style="margin: 0; max-width: 640px; font-size: 16px; line-height: 1.6; color: #BFB39F">Изучайте материалы в собственном темпе, выбирайте интересующие темы и возвращайтесь к ним тогда, когда это нужно.</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 8px">
-<a href="#price" class="cta" style="text-decoration: none; padding: 18px 36px; background: #6E1F33; border: 1px solid #E2C07A; border-radius: 999px; font-size: 16px; font-weight: 600; letter-spacing: 0.08em; color: #F4EADB">ПОЛУЧИТЬ ДОСТУП</a>
-<a href="#library" style="text-decoration: none; padding: 18px 30px; border: 1px solid rgba(226,192,122,0.6); border-radius: 999px; font-size: 16px; color: #F4EADB">Что внутри библиотеки</a>
-</div>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px; margin-top: 28px; font-family: 'Cormorant Garamond', serif; font-size: 22px; font-style: italic; color: #E2C07A">
-<span>78 карт</span><span>·</span><span>Тысячи символов</span><span>·</span><span>Миллионы комбинаций</span><span>·</span><span>Бесконечные взаимосвязи</span>
-</div>
-</div>
+<a href="#price" class="hero-cta">ПОЛУЧИТЬ ДОСТУП</a>
+<div class="hero-m-sub"><p>78 карт. Тысячи символов. Миллионы комбинаций.</p><p>И чёткая система, позволяющая в этом разобраться раз и навсегда.</p></div>
+<a href="#hero-intro" class="hero-m-more">Узнать подробнее<svg aria-hidden="true" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1v13M1.5 8.5L7 14l5.5-5.5"/></svg></a>
+<div class="hero-m-art" aria-hidden="true"></div>
+<div class="hero-m-intro" id="hero-intro" aria-hidden="true"><svg viewBox="0 0 248 28" fill="#D9B46C"><rect x="0" y="13.4" width="248" height="1.2"/><path d="M123 0l3.4 10.6L136 14l-9.6 3.4L123 28l-3.4-10.6L110 14l9.6-3.4z"/></svg></div>
+<a href="#library" class="hero-more"><svg aria-hidden="true" viewBox="0 0 22 24" fill="currentColor"><path d="M0 0l22 12L0 24z"/></svg>УЗНАТЬ ПОДРОБНЕЕ</a>
+<ul class="hero-strip">
+<li><svg aria-hidden="true" viewBox="0 0 42 40" fill="currentColor"><path d="M21 0l3.6 16.4L42 20l-17.4 3.6L21 40l-3.6-16.4L0 20l17.4-3.6z"/><path d="M21 20l9-9M21 20l9 9M21 20l-9 9M21 20l-9-9" stroke="currentColor" stroke-width="1.3"/></svg><span class="lbl">7 модулей</span></li>
+<li><svg aria-hidden="true" viewBox="0 0 30 23" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M15 4.5C11.6 1.8 6.5 1.2 1.5 2v17.2c5-.8 10.1-.2 13.5 2.5 3.4-2.7 8.5-3.3 13.5-2.5V2c-5-.8-10.1-.2-13.5 2.5zM15 4.5v17.2"/><path d="M4.5 6.6c2.6-.3 5.2 0 7.6 1M4.5 10.2c2.6-.3 5.2 0 7.6 1M4.5 13.8c2.6-.3 5.2 0 7.6 1M18 7.6c2.4-1 5-1.3 7.6-1M18 11.2c2.4-1 5-1.3 7.6-1M18 14.8c2.4-1 5-1.3 7.6-1"/></svg><span class="lbl">Тесты и задания</span></li>
+<li><svg aria-hidden="true" viewBox="0 0 40 29" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M20 27.5c-3.6-2.4-5.6-6.4-5.6-11.2 0-4.5 2.2-9.6 5.6-14.8 3.4 5.2 5.6 10.3 5.6 14.8 0 4.8-2 8.8-5.6 11.2z"/><path d="M20 27.5c-5.6.6-10.8-2.2-12.6-8.6 1.6-1.6 3.8-2.6 6.4-3M20 27.5c5.6.6 10.8-2.2 12.6-8.6-1.6-1.6-3.8-2.6-6.4-3"/><path d="M20 27.5c-7.6 1.8-15.4-.6-18.6-6.2 2.6-1.2 5.4-1.6 8-1.2M20 27.5c7.6 1.8 15.4-.6 18.6-6.2-2.6-1.2-5.4-1.6-8-1.2"/></svg><span class="lbl">Поддержка Мастера</span></li>
+<li><svg aria-hidden="true" viewBox="0 0 44 15" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 7.5C18.6 3 15.6 1 11.6 1 7.4 1 1 2.6 1 7.5S7.4 14 11.6 14c4 0 7-2 10.4-6.5S26.4 1 32.4 1C36.6 1 43 2.6 43 7.5S36.6 14 32.4 14c-6 0-7-2-10.4-6.5z"/></svg><span class="lbl">Сообщество выпускников</span></li>
+</ul>
 </section>
-
-</div>
-<div data-if="hv3" style="display: contents">
-<section style="position: relative; overflow: hidden; background: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23d6a866' stroke-opacity='.07'%3E%3Cpath d='M60 18l5 37 37 5-37 5-5 37-5-37-37-5 37-5z'/%3E%3C/g%3E%3C/svg%3E&quot;), radial-gradient(ellipse at 75% 30%, #2C5141 0%, #15291F 60%, #0F1E17 100%); padding: 72px 24px 80px">
-<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap-reverse; align-items: center; justify-content: center; gap: 40px 56px">
-
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.32em; text-transform: uppercase; color: #C9A35B">Del’ Sol’ Tarot · авторская платформа</p>
-<h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(46px, 5.6vw, 76px); line-height: 1; color: #F4EADB">Таро — это система.<br><span style="font-style: italic; color: #E2C07A">Научитесь её понимать.</span></h1>
-<p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: #E9DDC8">Библиотека видеоуроков, конспектов и авторской методологии на основе 17 лет практики. Чтобы расклад читался ясно — буквально как кинолента.</p>
-
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding: 18px 22px; border: 1px solid rgba(201,163,91,0.5); border-radius: 18px; background: rgba(15,30,23,0.55); max-width: 560px; box-sizing: border-box">
-<div style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #E2C07A">✦ «Новое Солнце»</span>
-<span style="display: flex; align-items: baseline; gap: 10px"><b style="font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 700; color: #F4EADB">4 888 ₽</b><span style="font-size: 14px; color: #BFB39F">/ мес</span><s style="font-size: 16px; color: #8E8473">7 777 ₽</s></span>
-</div>
-<span style="flex: 1 1 180px; font-size: 13px; line-height: 1.5; color: #C9BEAA">Цена фиксируется навсегда + 3 лекции экспертов в подарок</span>
-</div>
-
-<div style="display: flex; flex-wrap: wrap; gap: 14px">
-<a href="#price" class="cta" style="text-decoration: none; padding: 18px 34px; background: #6E1F33; border: 1px solid #E2C07A; border-radius: 999px; font-size: 16px; font-weight: 600; letter-spacing: 0.06em; color: #F4EADB">ПОЛУЧИТЬ ДОСТУП</a>
-<a href="#library" style="text-decoration: none; padding: 18px 28px; border: 1px solid rgba(226,192,122,0.6); border-radius: 999px; font-size: 16px; color: #F4EADB">Что внутри библиотеки</a>
-</div>
-
-<div style="display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 14px; color: #C9BEAA">
-<span><span style="color: #E2C07A">✦</span> 17 лет практики</span>
-<span><span style="color: #E2C07A">✦</span> 6 разделов — всё открыто сразу</span>
-<span><span style="color: #E2C07A">✦</span> Свой темп, без расписания</span>
-</div>
-</div>
-
-<div style="flex: 0 0 380px; max-width: 100%; position: relative">
-<div style="aspect-ratio: 3 / 4; overflow: hidden; border: 2px solid #C9A35B; border-radius: 240px 240px 28px 28px; box-shadow: 0 0 0 10px #15291F, 0 0 0 11px rgba(201,163,91,0.5), 0 30px 60px rgba(0,0,0,0.45)"><img src="assets/portrait-1200.webp" alt="Распахнутые двери театра в звёздное небо" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block"></div>
-<div style="position: absolute; left: 20px; right: 20px; bottom: 20px; padding: 16px 18px; background: #F4EADB; color: #2A1A1F; border: 1px solid #C9A35B; border-radius: 16px; box-shadow: 0 16px 34px rgba(0,0,0,0.35); font-family: 'Cormorant Garamond', serif; font-size: 18px; font-style: italic; line-height: 1.3; text-align: center">«Таро не ошибаются никогда. Важно научиться понимать, что они показывают»</div>
-<div style="position: absolute; left: 50%; top: -18px; transform: translateX(-50%); white-space: nowrap; padding: 10px 16px; background: #6E1F33; border: 1px solid #E2C07A; border-radius: 999px; font-size: 13px; color: #F4EADB; box-shadow: 0 10px 24px rgba(0,0,0,0.35)">78 карт · миллионы комбинаций</div>
-</div>
-
-</div>
-</section>
-</div>
-<div data-if="hv2" style="display: contents">
-<section style="background: #1b0b10">
-<div style="display: flex; justify-content: center">
-<div style="container-type: inline-size; position: relative; width: min(100%, 1600px); aspect-ratio: 1280 / 661; background: url(assets/scene-2560.webp) center / 100% 100% no-repeat; box-shadow: 0 0 70px 30px rgba(20,8,12,.5)">
-<p style="position: absolute; left: 34%; width: 32%; top: 18.6%; margin: 0; text-align: center; font-family: Manrope, sans-serif; font-size: 0.78cqw; letter-spacing: .3em; text-transform: uppercase; color: #8a5a3a">Авторская платформа для изучения Таро</p>
-<h1 style="position: absolute; left: 34%; width: 32%; top: 23%; margin: 0; text-align: center; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 4.1cqw; line-height: 1; letter-spacing: .05em; color: #3a1428">DEL’ SOL’ <span style="font-style: italic; color: #6E1F33">TAROT</span></h1>
-<p style="position: absolute; left: 35%; width: 30%; top: 41.6%; margin: 0; text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.32cqw; line-height: 1.3; color: #5a2a33">Библиотека знаний и авторских наработок<br>на основе 17 лет практики</p>
-<a href="#price" class="plq-b" style="position: absolute; left: 41.15%; width: 17.75%; top: 52.75%; height: 6.15%; display: flex; align-items: center; justify-content: center; font-family: Manrope, sans-serif; font-weight: 600; letter-spacing: .08em; font-size: 1.05cqw; color: #fbecd8; text-decoration: none; border-radius: .45cqw; background: linear-gradient(180deg, #8d2a45, #6a1a33); box-shadow: inset 0 0 0 .08cqw rgba(240,207,160,.35)">ПОЛУЧИТЬ ДОСТУП</a>
-<a href="#library" class="tile" style="position: absolute; top: 71.2%; width: 18.6%; height: 24.4%; left: 8.9%; border-radius: 1.6cqw; text-decoration: none; transition: transform .2s, box-shadow .2s"><span style="position: absolute; left: 0; right: 0; top: 57%; text-align: center; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.9cqw; color: #3a1428; line-height: 1.2">Библиотека</span></a>
-<a href="#secrets" class="tile" style="position: absolute; top: 71.2%; width: 18.6%; height: 24.4%; left: 30%; border-radius: 1.6cqw; text-decoration: none; transition: transform .2s, box-shadow .2s"><span style="position: absolute; left: 0; right: 0; top: 57%; text-align: center; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.9cqw; color: #3a1428; line-height: 1.2">Секреты</span></a>
-<a href="#price" class="tile" style="position: absolute; top: 71.2%; width: 18.6%; height: 24.4%; left: 51.1%; border-radius: 1.6cqw; text-decoration: none; transition: transform .2s, box-shadow .2s"><span style="position: absolute; left: 0; right: 0; top: 57%; text-align: center; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.9cqw; color: #3a1428; line-height: 1.2">Стоимость</span></a>
-<a href="#faq" class="tile" style="position: absolute; top: 71.2%; width: 18.6%; height: 24.4%; left: 72.2%; border-radius: 1.6cqw; text-decoration: none; transition: transform .2s, box-shadow .2s"><span style="position: absolute; left: 0; right: 0; top: 57%; text-align: center; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.9cqw; color: #3a1428; line-height: 1.2">Вопросы</span></a>
-</div>
-</div>
-<div style="background: linear-gradient(180deg, #1b0b10, #15291F); padding: 36px 24px 44px">
-<div style="max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
-<div style="display: inline-flex; padding: 8px 16px; border: 1px solid rgba(226,192,122,0.6); border-radius: 999px; font-size: 13px; color: #E2C07A">✦ Предложение «Новое Солнце»: 4 888 ₽ / мес вместо 7 777 ₽</div>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E9DDC8">Всё необходимое для глубокого понимания системы — в одном пространстве. Изучайте материалы в собственном темпе, выбирайте интересующие темы и возвращайтесь к ним тогда, когда это нужно.</p>
-<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 21px; font-style: italic; color: #E2C07A">78 карт · Тысячи символов · Миллионы комбинаций · Бесконечные взаимосвязи</p>
-</div>
-</div>
-</section>
-</div>
-</div>
 
 <!-- 2. MANIFEST + PAIN -->
-<section style="background: #F4EADB; color: #2A1A1F; padding: 96px 24px">
-<div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 56px; align-items: start">
-<div style="display: flex; flex-direction: column; gap: 20px">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; color: #6E1F33">Пора понимать систему</p>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.1; color: #2A1A1F">Хватит искать готовые общие трактовки, которые почти невозможно переложить на ситуацию</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A3A3E">В 98% случаев в сети и в русскоязычных переводах книг они искажены.</p>
-<div style="padding: 24px 28px; background: #6E1F33; color: #F4EADB; border-radius: 16px; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-style: italic; line-height: 1.3">Таро не ошибаются никогда. Важно научиться правильно понимать то, что они показывают.</div>
+<section class="manifest" style="background: #F4EADB; color: #2A1A1F; padding: 96px 24px">
+<div class="manifest-grid">
+<div class="manifest-left">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(32px, 3.4vw, 46px); line-height: 1.08; letter-spacing: 0.02em; text-transform: uppercase; color: #2A1A1F">Хватит искать значения карт.<em style="font-style: italic; color: var(--wine-700)"> Пора понимать Таро.</em></h2>
+<p style="margin: 4px 0 0; font-size: 16px; line-height: 1.7; color: #3A2B2F"><span class="manifest-lead">Я категорически против того, во что сегодня превратили изучение этой потрясающей системы.</span> Противоречивые справочники, искажённые переводы, искусственная мистификация и совершенно гениальная возможность объяснить любую ошибку словами <em style="font-family: 'Cormorant Garamond', serif; font-size: 20px; line-height: 1; white-space: nowrap; font-style: italic; font-weight: 600; color: var(--wine-700)">«расклад проигрался иначе»</em>.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #3A2B2F">У одного аркана могут быть десятки интерпретаций в зависимости от вопроса, позиции и соседних карт.<strong style="font-weight: 700; color: #2A1A1F"> Вы физически не сможете выучить их все.</strong></p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 18px; font-size: 16px; line-height: 1.7; color: #3A2B2F">
-<p style="margin: 0">Противоречивые значения, бесконечные справочники, необходимость каждый раз искать подсказки, «интуитивное чтение», нечёткая картина раскладов, которая «проигралась иначе», — всё это следствие фрагментарного и некорректного изучения Таро.</p>
-<p style="margin: 0">Отдельные знания не дают целостного понимания. Но когда видны структура, закономерности и взаимосвязи, карты перестают быть набором символов. Становится понятно, почему они говорят именно об этом и как складывается общая картина расклада.</p>
-<p style="margin: 0">Таро — это система. Научившись понимать её логику, можно исследовать человеческую природу, видеть скрытые механизмы происходящего, находить возможности и выстраивать собственные стратегии.</p>
-<p style="margin: 0">Я создала Del’ Sol’ Tarot, чтобы передать знания, которые накопила более чем за 17 лет практики. Не просто научить запоминать значения, а показать, как Таро устроены на самом деле и как самостоятельно с ними работать.</p>
-<p style="margin: 0; font-weight: 600; color: #6E1F33">Не ищите готовые общие ответы. Учитесь находить собственные — те, что бьют точно в цель, когда расклад становится кристально ясным и просматривается буквально как кинолента.</p>
+<div class="manifest-right">
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; line-height: 1.25; color: var(--wine-700)">И, к счастью, в этом нет никакой необходимости.</p>
+<p style="margin: 0">У Таро есть собственная безумно красивая внутренняя логика. Поняв её, вы сможете находить значения, которых нигде не читали, видеть, как одна карта раскрывает другую, и замечать ту самую деталь, которая меняет смысл всего расклада.</p>
+<p class="manifest-coda" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 21px; font-style: italic; line-height: 1.4; color: var(--wine-700)">Вы поймаете себя в тот момент, когда на самом деле в картах начинаете читать собственные страхи, желания и фантазии.</p>
+<div class="manifest-plaque" style="margin: 8px 0 0; padding: 24px 28px; background: var(--wine-800); color: #F4EADB; border-radius: 16px; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-style: italic; line-height: 1.3">Вы можете знать все 78 арканов и совершенно не уметь читать Таро</div>
+<div><button type="button" class="more-btn mex-toggle" data-on="toggleMex" aria-expanded="{{ mexExpanded }}" aria-controls="manifest-example" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 26px; border-radius: 999px; cursor: pointer; font-family: Manrope, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.04em">{{ mexLabel }}<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transform: rotate({{ mexRot }}deg); transition: transform .3s"><path d="M6 9l6 6 6-6"/></svg></button></div>
+</div>
+</div>
+<div data-if="mex" style="display: contents">
+<div id="manifest-example" class="mex">
+<div class="mex-v mex2 {{ mexCls }}">
+<div class="mex2-head">
+<p class="mex-eyebrow">Простой пример:</p>
+<p class="mex-entry "><span class="mex-entry-title">VI Жезлов. </span><span class="mex-entry-keys">Победа. Триумф. Успех. Общественное признание. </span><span class="mex-entry-rest">Такую трактовку вы встретите почти в любом справочнике. Посмотрим, что происходит, когда меняется позиция карты.</span></p>
+</div>
+<div class="mex2-map">
+<div class="mex2-side mex2-l">
+<p class="mex-pos"><span class="mex-label">Мотивация.</span> <span class="mex-text">Потребность в признании и восхищении окружающих.</span></p>
+<p class="mex-pos"><span class="mex-label">Финансовое ограничение.</span> <span class="mex-text">Желание производить впечатление состоятельного человека оказалось сильнее желания действительно им стать.</span></p>
+</div>
+<img class="mex-card" src="assets/six-of-wands-480.webp" srcset="assets/six-of-wands-480.webp 480w, assets/six-of-wands-800.webp 800w" sizes="(max-width: 700px) 70vw, 260px" width="1024" height="1536" loading="lazy" decoding="async" alt="Карта VI Жезлов">
+<div class="mex2-side mex2-r">
+<p class="mex-pos"><span class="mex-label">Причина профессиональной неудовлетворённости.</span> <span class="mex-text">Человеку настолько нравится, кем он выглядит в глазах окружающих, что ради этого образа он годами занимается делом, которое давно ненавидит.</span></p>
+<p class="mex-pos"><span class="mex-label">Скрытая выгода в отношениях.</span> <span class="mex-text">Возможность самоутверждаться за счёт привлекательности, статуса или достижений партнёра.</span></p>
+</div>
+</div>
+<p class="mex-outro">И это всего одна карта. Представьте, какой объём информации открывается в грамотно составленном раскладе, в котором, конечно же, будет больше одной карты, когда вы учитываете контекст, личность, соседние положения, когда вы владеете логикой всей системы и еще множество других составляющих.</p>
+<p class="mex-final">Вот с этого для меня начинается настоящее взрослое Таро.</p>
+</div>
 </div>
 </div>
 </section>
 
 <!-- 3. MORE THAN PREDICTIONS -->
-<section style="background: #1F3A30; padding: 96px 24px">
+<section id="possibilities" style="background: var(--velvet-800); padding: 96px 24px">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
-<div style="text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center">
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(34px, 4vw, 52px); line-height: 1.1">Таро — гораздо больше, <span style="font-style: italic; color: #E2C07A">чем предсказания</span></h2>
-<p style="margin: 0; font-size: 17px; color: #BFB39F">С помощью Таро можно исследовать:</p>
+<div style="text-align: center; display: flex; flex-direction: column; gap: 16px; align-items: center">
+<h2 style="margin: 0; max-width: 940px; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(34px, 4vw, 52px); line-height: 1.1">Будущее&nbsp;- далеко не самое интересное, <span style="font-style: italic; color: #E2C07A">что можно увидеть в Таро</span></h2>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #BFB39F">Меня гораздо больше интересует то, из чего оно складывается. И особенно&nbsp;- точки, в которых мы способны изменить дальнейшее развитие событий.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px">
-<div style="padding: 28px 22px; border: 1px solid rgba(201,163,91,0.45); border-radius: 18px; background: rgba(21,41,31,0.6); display: flex; flex-direction: column; gap: 10px"><div style="font-family: 'Cormorant Garamond', serif; font-size: 30px; color: #E2C07A">I</div><div style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600">Психологию</div><div style="font-size: 14px; line-height: 1.55; color: #C9BEAA">и внутренний мир — желания, мотивы, страхи и теневые стороны</div></div>
-<div style="padding: 28px 22px; border: 1px solid rgba(201,163,91,0.45); border-radius: 18px; background: rgba(21,41,31,0.6); display: flex; flex-direction: column; gap: 10px"><div style="font-family: 'Cormorant Garamond', serif; font-size: 30px; color: #E2C07A">II</div><div style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600">Отношения</div><div style="font-size: 14px; line-height: 1.55; color: #C9BEAA">динамику взаимодействия, ожидания и конфликты</div></div>
-<div style="padding: 28px 22px; border: 1px solid rgba(201,163,91,0.45); border-radius: 18px; background: rgba(21,41,31,0.6); display: flex; flex-direction: column; gap: 10px"><div style="font-family: 'Cormorant Garamond', serif; font-size: 30px; color: #E2C07A">III</div><div style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600">Деньги и ресурсы</div><div style="font-size: 14px; line-height: 1.55; color: #C9BEAA">возможности, ограничения и стратегии реализации амбиций</div></div>
-<div style="padding: 28px 22px; border: 1px solid rgba(201,163,91,0.45); border-radius: 18px; background: rgba(21,41,31,0.6); display: flex; flex-direction: column; gap: 10px"><div style="font-family: 'Cormorant Garamond', serif; font-size: 30px; color: #E2C07A">IV</div><div style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600">Самореализацию</div><div style="font-size: 14px; line-height: 1.55; color: #C9BEAA">потенциал, цели и пути развития</div></div>
-<div style="padding: 28px 22px; border: 1px solid rgba(201,163,91,0.45); border-radius: 18px; background: rgba(21,41,31,0.6); display: flex; flex-direction: column; gap: 10px"><div style="font-family: 'Cormorant Garamond', serif; font-size: 30px; color: #E2C07A">V</div><div style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600">Жизненные ситуации</div><div style="font-size: 14px; line-height: 1.55; color: #C9BEAA">скрытые факторы, альтернативы и возможные сценарии</div></div>
+<div class="poss-card" style="padding: 28px 22px; border: 1px solid rgba(201,163,91,0.45); border-radius: 18px; background: var(--velvet-card); display: flex; flex-direction: column; gap: 10px"><div data-deco aria-hidden="true" style="font-family: 'Cormorant Garamond', serif; font-size: 30px; color: #E2C07A">I</div><div class="poss-title" style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; line-height: 1.15">Человеческая природа и тень.</div>
+<div style="font-size: 14px; line-height: 1.55; color: #C9BEAA">Мотивы, искушения и желания, в которых человек не решается признаться даже себе.</div></div>
+<div class="poss-card" style="padding: 28px 22px; border: 1px solid rgba(201,163,91,0.45); border-radius: 18px; background: var(--velvet-card); display: flex; flex-direction: column; gap: 10px"><div data-deco aria-hidden="true" style="font-family: 'Cormorant Garamond', serif; font-size: 30px; color: #E2C07A">II</div><div class="poss-title" style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; line-height: 1.15">Отношения, притяжение и власть.</div>
+<div style="font-size: 14px; line-height: 1.55; color: #C9BEAA">Чувства, сексуальность, скрытые интересы, зависимости и расстановка сил.</div></div>
+<div class="poss-card" style="padding: 28px 22px; border: 1px solid rgba(201,163,91,0.45); border-radius: 18px; background: var(--velvet-card); display: flex; flex-direction: column; gap: 10px"><div data-deco aria-hidden="true" style="font-family: 'Cormorant Garamond', serif; font-size: 30px; color: #E2C07A">III</div><div class="poss-title" style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; line-height: 1.15">Деньги, ресурсы и амбиции.</div>
+<div style="font-size: 14px; line-height: 1.55; color: #C9BEAA">Финансовый потенциал, ограничения и стратегии роста.</div></div>
+<div class="poss-card" style="padding: 28px 22px; border: 1px solid rgba(201,163,91,0.45); border-radius: 18px; background: var(--velvet-card); display: flex; flex-direction: column; gap: 10px"><div data-deco aria-hidden="true" style="font-family: 'Cormorant Garamond', serif; font-size: 30px; color: #E2C07A">IV</div><div class="poss-title" style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; line-height: 1.15">Предназначение и личный потенциал.</div>
+<div style="font-size: 14px; line-height: 1.55; color: #C9BEAA">Способности и возможности, которые вы могли никогда всерьёз не рассматривать.</div></div>
+<div class="poss-card" style="padding: 28px 22px; border: 1px solid rgba(201,163,91,0.45); border-radius: 18px; background: var(--velvet-card); display: flex; flex-direction: column; gap: 10px"><div data-deco aria-hidden="true" style="font-family: 'Cormorant Garamond', serif; font-size: 30px; color: #E2C07A">V</div><div class="poss-title" style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; line-height: 1.15">Жизненные сценарии и стратегии.</div>
+<div style="font-size: 14px; line-height: 1.55; color: #C9BEAA">Первопричины происходящего, последствия выбора и маршруты к желаемому результату.</div></div>
 </div>
-<p style="margin: 0; text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-style: italic; color: #E2C07A">Не ограничивайте инструмент простыми вопросами. Его потенциал гораздо глубже.</p>
+<p style="margin: 0 auto; max-width: 860px; text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-style: italic; line-height: 1.45; color: #E2C07A">Годовой расклад может стать стратегией движения к тому, каким вы хотите прожить свой год. И в этом одна из самых прекрасных привилегий владения Таро&nbsp;- возможность заглянуть в вероятное будущее и решить, насколько оно вас вообще устраивает.</p>
+<div style="display: flex; justify-content: center">
+<a href="#price" class="cta" style="box-sizing: border-box; min-height: 56px; display: inline-flex; align-items: center; padding: 16px 36px; background: var(--wine-btn); border: 1.5px solid #C9A35B; border-radius: 999px; text-decoration: none; font-size: 15px; font-weight: 600; letter-spacing: 0.08em; color: #F4EADB">ОТКРЫТЬ ВОЗМОЖНОСТИ ТАРО</a>
+</div>
 </div>
 </section>
 
-<!-- 4. FOR WHOM (3 варианта) -->
-<section style="position: relative; background: {{ fwBg }}; padding: 96px 24px">
-<div style="position: absolute; top: 16px; right: 16px; z-index: 3; display: flex; align-items: center; gap: 4px; padding: 4px; background: rgba(42,26,31,0.85); border-radius: 999px; font-size: 12px">
-<span style="padding: 0 8px; color: #E2C07A">Вариант</span>
-<template data-for="fwBtns" data-as="b">
-<button data-on="b.pick" aria-label="{{ b.aria }}" style="width: 28px; height: 28px; border-radius: 999px; border: none; cursor: pointer; font-family: Manrope, sans-serif; font-size: 12px; font-weight: 700; background: {{ b.bg }}; color: {{ b.fg }}">{{ b.n }}</button>
-</template>
+<!-- 4. FOR WHOM -->
+<section id="for-whom" style="background: var(--velvet-900); padding: 96px 24px">
+<div style="max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 36px">
+<h2 style="margin: 0; text-align: center; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(34px, 4vw, 50px); line-height: 1.1">Для кого <span style="font-style: italic; color: #E2C07A">Del’ Sol’ Tarot</span></h2>
+<div class="fw-grid" style="width: 100%; border-top: 1px solid rgba(201,163,91,0.3)">
+<div class="fw-item" style="display: flex; gap: 18px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid rgba(201,163,91,0.3)"><span data-deco aria-hidden="true" style="flex: 0 0 44px; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-style: italic; color: #E2C07A">I</span><span class="fw-text" style="font-size: 16px; line-height: 1.6; color: #E9DDC8">Для тех, кто впервые берёт в руки колоду и хочет сразу заложить прочный фундамент.</span></div>
+<div class="fw-item" style="display: flex; gap: 18px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid rgba(201,163,91,0.3)"><span data-deco aria-hidden="true" style="flex: 0 0 44px; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-style: italic; color: #E2C07A">II</span><span class="fw-text" style="font-size: 16px; line-height: 1.6; color: #E9DDC8">Для тех, кто устал собирать противоречивые трактовки и хочет читать расклады самостоятельно, уверенно и чисто.</span></div>
+<div class="fw-item" style="display: flex; gap: 18px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid rgba(201,163,91,0.3)"><span data-deco aria-hidden="true" style="flex: 0 0 44px; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-style: italic; color: #E2C07A">III</span><span class="fw-text" style="font-size: 16px; line-height: 1.6; color: #E9DDC8">Для тех, кому интересно исследовать человеческую природу, работать со сложными темами и использовать Таро для собственных решений.</span></div>
+<div class="fw-item" style="display: flex; gap: 18px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid rgba(201,163,91,0.3)"><span data-deco aria-hidden="true" style="flex: 0 0 44px; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-style: italic; color: #E2C07A">IV</span><span class="fw-text" style="font-size: 16px; line-height: 1.6; color: #E9DDC8">Для практиков, которые хотят углубить свою работу, выработать собственный почерк и превратить знания в источник дохода.</span></div>
 </div>
-<div data-if="fw1" style="display: contents">
-<div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px; align-items: start">
-<div style="display: flex; flex-direction: column; gap: 18px">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; color: #C9A35B">Для кого</p>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(34px, 4vw, 50px); line-height: 1.1">Для кого <span style="font-style: italic; color: #E2C07A">Del’ Sol’ Tarot</span></h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #C9BEAA">Не нужен особый дар, посвящение или врождённая предрасположенность. Таро — система, которую можно изучать и осваивать через знания и практику.</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #C9BEAA">Можно начинать с нуля, дополнять уже имеющийся опыт и самостоятельно выбирать направление развития.</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 14px">
-<div style="padding: 20px 22px; background: #F4EADB; color: #2A1A1F; border-radius: 14px; font-size: 15px; line-height: 1.55"><span style="color: #6E1F33">✦</span> Хотите изучить Таро глубоко, эффективно и системно</div>
-<div style="padding: 20px 22px; background: #F4EADB; color: #2A1A1F; border-radius: 14px; font-size: 15px; line-height: 1.55"><span style="color: #6E1F33">✦</span> Устали от поверхностных трактовок и информационного хаоса</div>
-<div style="padding: 20px 22px; background: #F4EADB; color: #2A1A1F; border-radius: 14px; font-size: 15px; line-height: 1.55"><span style="color: #6E1F33">✦</span> Хотите самостоятельно и чисто читать расклады, а не зависеть от сомнительных интерпретаций</div>
-<div style="padding: 20px 22px; background: #F4EADB; color: #2A1A1F; border-radius: 14px; font-size: 15px; line-height: 1.55"><span style="color: #6E1F33">✦</span> Интересуетесь психологией, архетипами и человеческой природой</div>
-<div style="padding: 20px 22px; background: #F4EADB; color: #2A1A1F; border-radius: 14px; font-size: 15px; line-height: 1.55"><span style="color: #6E1F33">✦</span> Готовы исследовать сложные, неудобные и даже запретные темы</div>
-<div style="padding: 20px 22px; background: #F4EADB; color: #2A1A1F; border-radius: 14px; font-size: 15px; line-height: 1.55"><span style="color: #6E1F33">✦</span> Хотите использовать Таро для личного развития, частной практики, полезного хобби и навигации по жизни</div>
-</div>
-</div>
-</div>
-<div data-if="fw2" style="display: contents">
-<div style="max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 28px">
-<div style="text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; color: #C9A35B">Для кого</p>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(34px, 4vw, 50px); line-height: 1.1">Del’ Sol’ Tarot — <span style="font-style: italic; color: #E2C07A">для вас, если вы:</span></h2>
-</div>
-<div style="width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); column-gap: 48px; border-top: 1px solid rgba(201,163,91,0.3)">
-<div style="display: flex; gap: 18px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid rgba(201,163,91,0.3)"><span style="flex: 0 0 40px; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-style: italic; color: #E2C07A">I</span><span style="font-size: 16px; line-height: 1.55; color: #E9DDC8">Хотите изучить Таро глубоко, эффективно и системно</span></div>
-<div style="display: flex; gap: 18px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid rgba(201,163,91,0.3)"><span style="flex: 0 0 40px; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-style: italic; color: #E2C07A">II</span><span style="font-size: 16px; line-height: 1.55; color: #E9DDC8">Устали от поверхностных трактовок и информационного хаоса</span></div>
-<div style="display: flex; gap: 18px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid rgba(201,163,91,0.3)"><span style="flex: 0 0 40px; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-style: italic; color: #E2C07A">III</span><span style="font-size: 16px; line-height: 1.55; color: #E9DDC8">Хотите самостоятельно и чисто читать расклады, а не зависеть от сомнительных интерпретаций</span></div>
-<div style="display: flex; gap: 18px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid rgba(201,163,91,0.3)"><span style="flex: 0 0 40px; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-style: italic; color: #E2C07A">IV</span><span style="font-size: 16px; line-height: 1.55; color: #E9DDC8">Интересуетесь психологией, архетипами и человеческой природой</span></div>
-<div style="display: flex; gap: 18px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid rgba(201,163,91,0.3)"><span style="flex: 0 0 40px; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-style: italic; color: #E2C07A">V</span><span style="font-size: 16px; line-height: 1.55; color: #E9DDC8">Готовы исследовать сложные, неудобные и даже запретные темы</span></div>
-<div style="display: flex; gap: 18px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid rgba(201,163,91,0.3)"><span style="flex: 0 0 40px; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-style: italic; color: #E2C07A">VI</span><span style="font-size: 16px; line-height: 1.55; color: #E9DDC8">Хотите использовать Таро для личного развития, частной практики, полезного хобби и навигации по жизни</span></div>
-</div>
-<p style="margin: 0; max-width: 720px; text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 22px; font-style: italic; line-height: 1.4; color: #E2C07A">Не нужен особый дар, посвящение или врождённая предрасположенность. Таро — система, которую можно изучать через знания и практику.</p>
-</div>
-</div>
-<div data-if="fw3" style="display: contents">
-<div style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0; background: #F4EADB; color: #2A1A1F; border: 1px solid #C9A35B; border-radius: 28px; overflow: hidden">
-<div style="padding: 40px; background: #6E1F33; color: #F4EADB; display: flex; flex-direction: column; justify-content: center; gap: 16px">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; color: #E2C07A">Для кого</p>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.1">Можно начать <span style="font-style: italic; color: #E2C07A">с нуля</span> — или углубить свой опыт</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #EBDDCB">Не нужен особый дар, посвящение или врождённая предрасположенность. Таро — система, которую можно изучать и осваивать через знания и практику.</p>
-</div>
-<div style="padding: 36px; display: flex; flex-direction: column; gap: 10px; justify-content: center">
-<div style="padding: 14px 20px; background: #FBF5EA; border: 1px solid #D8C6A4; border-radius: 999px; font-size: 15px; line-height: 1.4; color: #2A1A1F"><span style="color: #6E1F33">✦</span> Хотите изучить Таро глубоко, эффективно и системно</div>
-<div style="padding: 14px 20px; background: #FBF5EA; border: 1px solid #D8C6A4; border-radius: 999px; font-size: 15px; line-height: 1.4; color: #2A1A1F"><span style="color: #6E1F33">✦</span> Устали от поверхностных трактовок и информационного хаоса</div>
-<div style="padding: 14px 20px; background: #FBF5EA; border: 1px solid #D8C6A4; border-radius: 999px; font-size: 15px; line-height: 1.4; color: #2A1A1F"><span style="color: #6E1F33">✦</span> Хотите самостоятельно и чисто читать расклады, а не зависеть от сомнительных интерпретаций</div>
-<div style="padding: 14px 20px; background: #FBF5EA; border: 1px solid #D8C6A4; border-radius: 999px; font-size: 15px; line-height: 1.4; color: #2A1A1F"><span style="color: #6E1F33">✦</span> Интересуетесь психологией, архетипами и человеческой природой</div>
-<div style="padding: 14px 20px; background: #FBF5EA; border: 1px solid #D8C6A4; border-radius: 999px; font-size: 15px; line-height: 1.4; color: #2A1A1F"><span style="color: #6E1F33">✦</span> Готовы исследовать сложные, неудобные и даже запретные темы</div>
-<div style="padding: 14px 20px; background: #FBF5EA; border: 1px solid #D8C6A4; border-radius: 999px; font-size: 15px; line-height: 1.4; color: #2A1A1F"><span style="color: #6E1F33">✦</span> Хотите использовать Таро для личного развития, частной практики, полезного хобби и навигации по жизни</div>
-</div>
-</div>
-</div>
-<div data-if="fw4" style="display: contents">
-<div style="position: relative; max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 28px">
-<div style="text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; color: #E2C07A">Для кого</p>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(34px, 4vw, 50px); line-height: 1.1">Del’ Sol’ Tarot — <span style="font-style: italic; color: #E2C07A">для вас, если вы:</span></h2>
-</div>
-<div style="width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); column-gap: 48px; border-top: 1px solid rgba(226,192,122,0.4)">
-<div style="display: flex; gap: 18px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid rgba(226,192,122,0.4)"><span style="flex: 0 0 40px; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-style: italic; color: #E2C07A">I</span><span style="font-size: 16px; line-height: 1.55; color: #F4EADB">Хотите изучить Таро глубоко, эффективно и системно</span></div>
-<div style="display: flex; gap: 18px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid rgba(226,192,122,0.4)"><span style="flex: 0 0 40px; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-style: italic; color: #E2C07A">II</span><span style="font-size: 16px; line-height: 1.55; color: #F4EADB">Устали от поверхностных трактовок и информационного хаоса</span></div>
-<div style="display: flex; gap: 18px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid rgba(226,192,122,0.4)"><span style="flex: 0 0 40px; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-style: italic; color: #E2C07A">III</span><span style="font-size: 16px; line-height: 1.55; color: #F4EADB">Хотите самостоятельно и чисто читать расклады, а не зависеть от сомнительных интерпретаций</span></div>
-<div style="display: flex; gap: 18px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid rgba(226,192,122,0.4)"><span style="flex: 0 0 40px; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-style: italic; color: #E2C07A">IV</span><span style="font-size: 16px; line-height: 1.55; color: #F4EADB">Интересуетесь психологией, архетипами и человеческой природой</span></div>
-<div style="display: flex; gap: 18px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid rgba(226,192,122,0.4)"><span style="flex: 0 0 40px; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-style: italic; color: #E2C07A">V</span><span style="font-size: 16px; line-height: 1.55; color: #F4EADB">Готовы исследовать сложные, неудобные и даже запретные темы</span></div>
-<div style="display: flex; gap: 18px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid rgba(226,192,122,0.4)"><span style="flex: 0 0 40px; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-style: italic; color: #E2C07A">VI</span><span style="font-size: 16px; line-height: 1.55; color: #F4EADB">Хотите использовать Таро для личного развития, частной практики, полезного хобби и навигации по жизни</span></div>
-</div>
-<p style="margin: 0; max-width: 720px; text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 22px; font-style: italic; line-height: 1.4; color: #E2C07A">Не нужен особый дар, посвящение или врождённая предрасположенность. Таро — система, которую можно изучать через знания и практику.</p>
-</div>
-</div>
-<div data-if="fw5" style="display: contents">
-<div style="max-width: 1000px; margin: 0 auto; padding: 48px 52px; box-sizing: border-box; background: #F4EADB; border: 1px solid #C9A35B; border-radius: 28px; box-shadow: 0 0 0 6px #15291F, 0 0 0 7px rgba(201,163,91,0.45); display: flex; flex-direction: column; align-items: center; gap: 24px">
-<div style="text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; color: #6E1F33">Для кого</p>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.1; color: #2A1A1F">Del’ Sol’ Tarot — <span style="font-style: italic; color: #6E1F33">для вас, если вы:</span></h2>
-</div>
-<div style="width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); column-gap: 44px; border-top: 1px solid #E2D2B4">
-<div style="display: flex; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid #E2D2B4"><span style="flex: 0 0 36px; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-style: italic; color: #6E1F33">I</span><span style="font-size: 15px; line-height: 1.55; color: #2A1A1F">Хотите изучить Таро глубоко, эффективно и системно</span></div>
-<div style="display: flex; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid #E2D2B4"><span style="flex: 0 0 36px; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-style: italic; color: #6E1F33">II</span><span style="font-size: 15px; line-height: 1.55; color: #2A1A1F">Устали от поверхностных трактовок и информационного хаоса</span></div>
-<div style="display: flex; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid #E2D2B4"><span style="flex: 0 0 36px; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-style: italic; color: #6E1F33">III</span><span style="font-size: 15px; line-height: 1.55; color: #2A1A1F">Хотите самостоятельно и чисто читать расклады, а не зависеть от сомнительных интерпретаций</span></div>
-<div style="display: flex; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid #E2D2B4"><span style="flex: 0 0 36px; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-style: italic; color: #6E1F33">IV</span><span style="font-size: 15px; line-height: 1.55; color: #2A1A1F">Интересуетесь психологией, архетипами и человеческой природой</span></div>
-<div style="display: flex; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid #E2D2B4"><span style="flex: 0 0 36px; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-style: italic; color: #6E1F33">V</span><span style="font-size: 15px; line-height: 1.55; color: #2A1A1F">Готовы исследовать сложные, неудобные и даже запретные темы</span></div>
-<div style="display: flex; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid #E2D2B4"><span style="flex: 0 0 36px; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-style: italic; color: #6E1F33">VI</span><span style="font-size: 15px; line-height: 1.55; color: #2A1A1F">Хотите использовать Таро для личного развития, частной практики, полезного хобби и навигации по жизни</span></div>
-</div>
-<p style="margin: 0; max-width: 680px; text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 21px; font-style: italic; line-height: 1.4; color: #6E1F33">Не нужен особый дар, посвящение или врождённая предрасположенность. Таро — система, которую можно изучать через знания и практику.</p>
-</div>
+<p class="fw-coda" style="margin: 0; max-width: 720px; text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-style: italic; line-height: 1.4; color: #E2C07A">Любознательность, наблюдательность, дисциплина и способность самостоятельно мыслить весьма приветствуются.</p>
 </div>
 </section>
 
@@ -272,311 +503,213 @@ a{color:#E2C07A}a:hover{color:#F4EADB}
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 40px; align-items: end">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; color: #6E1F33">Библиотека знаний</p>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(34px, 4vw, 52px); line-height: 1.05">От основ до <span style="font-style: italic; color: #6E1F33">авторской методологии</span></h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #4A3A3E">Не просто изучение 78 карт и шаблонных раскладов, а полноценное освоение системы Таро: видеть кристально чистую картину расклада — подобно киноленте, составлять действительно эффективные расклады, использовать Таро как навигатор к собственному потенциалу и строить маршруты по идеальным линиям жизни.</p>
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--wine-700)">Del’ Sol’ Tarot</p>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(34px, 4vw, 52px); line-height: 1.05">Целая вселенная Таро. <span style="font-style: italic; color: var(--wine-700)">В&nbsp;вашем личном распоряжении.</span></h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #4A3A3E">Я соединила фундаментальность профессионального освоения инструмента, свободу самостоятельного исследования, эстетику старинных мистических библиотек и азарт интеллектуальной игры.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.6; color: #3A2B2F">
-<p style="margin: 0">Ты разберёшься в структуре, символике и закономерностях, научишься видеть взаимосвязи между картами, событиями и сценариями. От базовых принципов до тонкостей профессиональной работы: разные колоды, глубокий анализ, примеры из моей практики и факапы, реальные ситуации и твоя собственная регулярная практика.</p>
-<p style="margin: 0; font-weight: 600; color: #6E1F33">Без механической зубрёжки, противоречивых трактовок и искусственной мистификации.</p>
+<div style="display: flex; flex-direction: column; gap: 14px; font-size: 16px; line-height: 1.7; color: #3A2B2F">
+<p style="margin: 0">В вашем распоряжении вся основная библиотека, авторские видеоуроки, конспекты и гайды, разборы реальных ситуаций, профессиональные инструменты и личный кабинет с маршрутной картой. Вы сами выбираете, в каком порядке, темпе и на какую глубину идти.</p>
+<p style="margin: 0; font-weight: 600; color: var(--wine-700)">Я взяла на себя всю работу по созданию системы. Вам оставила удовольствие ею овладеть.</p>
 </div>
 </div>
-
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px">
-<div style="display: flex; gap: 14px; align-items: flex-start; padding: 20px; border: 1px solid #D8C6A4; border-radius: 14px; background: #FBF5EA"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6E1F33" stroke-width="1.6"><path d="M4 5h16v14H4z M4 9h16"></path></svg><div style="font-size: 14px; line-height: 1.5"><b>Всё открыто сразу</b><br>после оформления подписки</div></div>
-<div style="display: flex; gap: 14px; align-items: flex-start; padding: 20px; border: 1px solid #D8C6A4; border-radius: 14px; background: #FBF5EA"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6E1F33" stroke-width="1.6"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg><div style="font-size: 14px; line-height: 1.5"><b>Свой темп и порядок</b><br>без расписания и обязательной последовательности</div></div>
-<div style="display: flex; gap: 14px; align-items: flex-start; padding: 20px; border: 1px solid #D8C6A4; border-radius: 14px; background: #FBF5EA"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6E1F33" stroke-width="1.6"><path d="M5 4l14 8-14 8z"></path></svg><div style="font-size: 14px; line-height: 1.5"><b>Приветственное видео</b><br>с обзором платформы</div></div>
-<div style="display: flex; gap: 14px; align-items: flex-start; padding: 20px; border: 1px solid #D8C6A4; border-radius: 14px; background: #FBF5EA"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6E1F33" stroke-width="1.6"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"></path></svg><div style="font-size: 14px; line-height: 1.5"><b>Маршрутная карта</b><br>поможет сориентироваться, но следовать ей необязательно</div></div>
+<h3 class="lib-heading" style="margin: 16px 0 0; font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 3vw, 40px); font-weight: 600; line-height: 1.1; text-align: center">Библиотека знаний</h3>
+<div class="lib-grid">
+<article class="lib-card" style="padding: 30px; background: #FFFFFF; border: 1px solid #D8C6A4; border-radius: 20px">
+<h4 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; line-height: 1.15"><span style="color: var(--wine-700)">I.</span> Устройство системы Таро</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #3A2B2F">Происхождение и принципы работы Таро, мифы и правила, архитектура колоды, масти, нумерология и алхимия.</p>
+</article>
+<article class="lib-card" style="padding: 30px; background: #FFFFFF; border: 1px solid #D8C6A4; border-radius: 20px">
+<h4 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; line-height: 1.15"><span style="color: var(--wine-700)">II.</span> Арканы Таро и их истинные значения</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #3A2B2F">Все 78 арканов. Разберём символику Старших, Младших и Придворных арканов и проследим, как рождаются их значения и меняются в зависимости от контекста.</p>
+</article>
+<article class="lib-card" style="padding: 30px; background: #FFFFFF; border: 1px solid #D8C6A4; border-radius: 20px">
+<h4 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; line-height: 1.15"><span style="color: var(--wine-700)">III.</span> Практика</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #3A2B2F">Моя методология понимания карт, работа с разными колодами и сочетаниями арканов, искусство задавать вопросы. Готовые схемы из моей практики и принципы, по которым вы сможете составлять собственные расклады.</p>
+</article>
+<article class="lib-card" style="padding: 30px; background: #FFFFFF; border: 1px solid #D8C6A4; border-radius: 20px">
+<h4 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; line-height: 1.15"><span style="color: var(--wine-700)">IV.</span> Искусство владения системой</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #3A2B2F">Чтение расклада как единой киноленты. Сочетания двух, трёх и более карт, сложные запросы, выявление первопричин и построение стратегий. Вы научитесь составлять расклады, после которых у человека есть ясное понимание происходящего и собственных дальнейших действий.</p>
+</article>
+<article class="lib-card" style="padding: 30px; background: #FFFFFF; border: 1px solid #D8C6A4; border-radius: 20px">
+<h4 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; line-height: 1.15"><span style="color: var(--wine-700)">V.</span> Мастер Таро</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #3A2B2F">Собственный профессиональный почерк, работа с клиентами, этика, продвижение и монетизация частной практики. Для участников «Нового Солнца» доступны лекции приглашённых специалистов.</p>
+</article>
+<article class="lib-card" style="padding: 30px; background: var(--wine-800); color: #F4EADB; border: 1px solid #C9A35B; border-radius: 20px">
+<h4 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; line-height: 1.15"><span style="color: #E2C07A">VI.</span> Мои секреты в практике</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #EBDDCB">Та часть работы, которая обычно остаётся за моим столом. Живые расклады, ход моих рассуждений, профессиональные открытия и, разумеется, мои собственные факапы. Покажу, как я работаю с тенью, желаниями, скрытыми обстоятельствами, личным потенциалом и деньгами. И как использую годовые и ежемесячные расклады для планирования.</p>
+</article>
+<article class="lib-card lib-card-wide" style="padding: 30px; border: 1px dashed var(--wine-700); border-radius: 20px">
+<h4 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; line-height: 1.15"><span style="color: var(--wine-700)">VII.</span> Новые материалы</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #3A2B2F">В личном кабинете будут появляться новые уроки, гайды, разборы и авторские исследования. А вместе с ними&nbsp;- послания, за расшифровку которых можно получить подарки.</p>
+</article>
 </div>
-
 <div style="display: flex; justify-content: center">
-<button class="cta" data-on="toggleProg" style="min-height: 56px; padding: 16px 36px; background: #6E1F33; border: 1.5px solid #C9A35B; border-radius: 999px; cursor: pointer; font-family: Manrope, sans-serif; font-size: 16px; font-weight: 500; color: #F4EADB">{{ progLabel }}</button>
-</div>
-<div data-if="prog" style="display: contents">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px">
-<article style="padding: 30px; background: #FFFFFF; border: 1px solid #D8C6A4; border-radius: 20px; display: flex; flex-direction: column; gap: 14px">
-<div style="font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; color: #6E1F33">Раздел 1</div>
-<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; line-height: 1.1">База и основы Таро</h3>
-<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.55; color: #3A2B2F">
-<li>Работа с платформой и все её инструменты: как эффективно пользоваться материалами</li>
-<li>Таро: что это такое, откуда взялось, почему работает и как с этим взаимодействовать</li>
-<li>Что является мифом и что действительно важно понимать</li>
-<li>Как устроена колода: все масти, нумерология, алхимия Таро и законы</li>
-</ul>
-
-</article>
-<article style="padding: 30px; background: #FFFFFF; border: 1px solid #D8C6A4; border-radius: 20px; display: flex; flex-direction: column; gap: 14px">
-<div style="font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; color: #6E1F33">Раздел 2</div>
-<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; line-height: 1.1">Арканы Таро и их истинные значения</h3>
-<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3A2B2F">Системно и подробно изучаем все арканы: старшие, придворные и систему младших карт. Разбираем структуру, символику и смыслы каждой карты.</p>
-
-</article>
-<article style="padding: 30px; background: #FFFFFF; border: 1px solid #D8C6A4; border-radius: 20px; display: flex; flex-direction: column; gap: 14px">
-<div style="font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; color: #6E1F33">Раздел 3</div>
-<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; line-height: 1.1">Практика</h3>
-<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.55; color: #3A2B2F">
-<li>Методология чёткого, быстрого и правильного понимания арканов в раскладах без заучивания</li>
-<li>Связь арканов между собой в раскладах</li>
-<li>Составление раскладов на любой запрос и работа с ними</li>
-<li>Какие схемы использую я и как адаптировать их под свои задачи. Готовые алгоритмы работы</li>
-</ul>
-
-</article>
-<article style="padding: 30px; background: #FFFFFF; border: 1px solid #D8C6A4; border-radius: 20px; display: flex; flex-direction: column; gap: 14px">
-<div style="font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; color: #6E1F33">Раздел 4</div>
-<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; line-height: 1.1">Искусство владения системой</h3>
-<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.55; color: #3A2B2F">
-<li>Расклад как единая система: видеть картину целиком, как киноленту жизни человека</li>
-<li>Значения арканов, которых нет ни в одном источнике, но они существуют в практике</li>
-<li>Сочетания двух, трёх и более карт — как читать правильно</li>
-<li>Инструменты, после которых у расклада не остаётся вопросов</li>
-<li>Сложные запросы: видеть корень происходящего и выстраивать стратегии выхода</li>
-<li>Построение маршрутов к любым целям и задачам с помощью расклада</li>
-</ul>
-
-</article>
-<article style="padding: 30px; background: #FFFFFF; border: 1px solid #D8C6A4; border-radius: 20px; display: flex; flex-direction: column; gap: 14px">
-<div style="font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; color: #6E1F33">Раздел 5</div>
-<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; line-height: 1.1">Мастер Таро</h3>
-<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.55; color: #3A2B2F">
-<li>Психолог, астролог, контент-мейкер ✦ лекции приглашённых специалистов для участников «Нового Солнца»</li>
-<li>Продвижение и монетизация: все секреты</li>
-<li>Свой неповторимый стиль и подход в работе с Таро — как сформировать</li>
-<li>Взаимодействие и этика в работе с клиентами</li>
-</ul>
-
-</article>
-<article style="padding: 30px; background: #6E1F33; color: #F4EADB; border: 1px solid #C9A35B; border-radius: 20px; display: flex; flex-direction: column; gap: 14px">
-<div style="font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; color: #E2C07A">Раздел 6</div>
-<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; line-height: 1.1">Мои секреты в практике</h3>
-<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #EBDDCB">Личный опыт, живые расклады, нетипичные и сложные ситуации. Чего не делает большинство тарологов. Как просматривать то, что скрыто намеренно.</p>
-<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.5; color: #F4EADB">
-<li>Работа с тенью</li>
-<li>Распаковка личного потенциала</li>
-<li>Стратегии развития и масштаба жизни и личности</li>
-<li>Личный маршрут к большим ресурсам и деньгам</li>
-<li>Годовые и ежемесячные расклады, которые реально приносят пользу</li>
-</ul>
-
-</article>
-</div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 26px 30px; border: 1px dashed #6E1F33; border-radius: 20px">
-<div style="display: flex; flex-direction: column; gap: 6px; max-width: 760px"><div style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600">Новые материалы <span style="font-style: italic; color: #6E1F33">· пополняется</span></div><div style="font-size: 15px; line-height: 1.6; color: #4A3A3E">Новые видеоуроки, конспекты, гайды, практические разборы и авторские наработки. Здесь же периодически появляются новые зашифрованные послания.</div></div>
-<a href="#price" class="cta" style="text-decoration: none; padding: 16px 28px; background: #6E1F33; border-radius: 999px; font-size: 15px; font-weight: 600; color: #F4EADB">Открыть библиотеку</a>
-</div>
+<a href="#price" class="cta" style="box-sizing: border-box; min-height: 56px; display: inline-flex; align-items: center; justify-content: center; text-align: center; padding: 16px 36px; background: var(--wine-btn); border: 1.5px solid #C9A35B; border-radius: 999px; text-decoration: none; font-size: 15px; font-weight: 600; letter-spacing: 0.08em; color: #F4EADB">ПОЛУЧИТЬ ДОСТУП КО ВСЕЙ БИБЛИОТЕКЕ</a>
 </div>
 </div>
 </section>
 
 <!-- 6. SECRETS -->
-<section id="secrets" style="background: #0F1E17; padding: 96px 24px">
-<div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 56px; align-items: center">
+<section id="secrets" style="background: var(--velvet-950); padding: 96px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 56px; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 18px">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; color: #C9A35B">Игра внутри платформы</p>
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(36px, 4.2vw, 56px); line-height: 1.05">Секреты <span style="font-style: italic; color: #E2C07A">Del’ Sol’ Tarot</span></h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #C9BEAA">В материалах платформы я спрятала части зашифрованных посланий — буквально как крестражи. Изучая библиотеку, можно находить их, собирать и расшифровывать.</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #C9BEAA">В личном кабинете есть специальное окно для работы с посланием. Готовую расшифровку можно отправить мне на ручную проверку. После подтверждения правильного ответа — выбрать одну из четырёх наград.</p>
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-style: italic; line-height: 1.3; color: #E2C07A">А теперь о том, что невозможно купить.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #C9BEAA">Я зашифровала послания, разделила их на фрагменты и разбросала по библиотеке. Буквально как крестражи.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #C9BEAA">Соберите фрагменты, расшифруйте послание и запишите ответ на «пергаменте» в личном кабинете. Каждую расшифровку я проверю лично. За правильный ответ вы сможете выбрать одну из четырёх наград.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
-<div style="padding: 24px; border: 1px solid rgba(201,163,91,0.5); border-radius: 16px; display: flex; flex-direction: column; gap: 8px"><div style="font-family: 'Cormorant Garamond', serif; font-size: 34px; color: #E2C07A">1</div><div style="font-size: 15px; line-height: 1.45">Большой личный расклад Таро от меня</div></div>
-<div style="padding: 24px; border: 1px solid rgba(201,163,91,0.5); border-radius: 16px; display: flex; flex-direction: column; gap: 8px"><div style="font-family: 'Cormorant Garamond', serif; font-size: 34px; color: #E2C07A">2</div><div style="font-size: 15px; line-height: 1.45">Консультация по вопросам практики Таро</div></div>
-<div style="padding: 24px; border: 1px solid rgba(201,163,91,0.5); border-radius: 16px; display: flex; flex-direction: column; gap: 8px"><div style="font-family: 'Cormorant Garamond', serif; font-size: 34px; color: #E2C07A">3</div><div style="font-size: 15px; line-height: 1.45">Авторская колода карт Del’ Sol’ Tarot</div></div>
-<div style="padding: 24px; background: #6E1F33; border: 1px solid #E2C07A; border-radius: 16px; display: flex; flex-direction: column; gap: 8px"><div style="font-family: 'Cormorant Garamond', serif; font-size: 34px; color: #E2C07A">4</div><div style="font-size: 15px; line-height: 1.45">Доступ к «секретной шкатулке»</div></div>
-<div style="grid-column: 1 / -1; font-size: 14px; line-height: 1.6; color: #A89D8A">Секретная шкатулка — особая награда с дополнительным авторским материалом или обучением. Её содержимое не раскрывается заранее, её никогда нельзя будет купить ни за какие деньги или получить на других условиях.</div>
+<div class="reward" style="padding: 24px; border: 1px solid rgba(201,163,91,0.5); border-radius: 16px; display: flex; flex-direction: column; gap: 8px"><div data-deco aria-hidden="true" style="font-family: 'Cormorant Garamond', serif; font-size: 34px; color: #E2C07A">1</div><div style="font-size: 15px; line-height: 1.45">Большой индивидуальный расклад Таро от меня.</div></div>
+<div class="reward" style="padding: 24px; border: 1px solid rgba(201,163,91,0.5); border-radius: 16px; display: flex; flex-direction: column; gap: 8px"><div data-deco aria-hidden="true" style="font-family: 'Cormorant Garamond', serif; font-size: 34px; color: #E2C07A">2</div><div style="font-size: 15px; line-height: 1.45">Личная консультация по вашей практике Таро.</div></div>
+<div class="reward" style="padding: 24px; border: 1px solid rgba(201,163,91,0.5); border-radius: 16px; display: flex; flex-direction: column; gap: 8px"><div data-deco aria-hidden="true" style="font-family: 'Cormorant Garamond', serif; font-size: 34px; color: #E2C07A">3</div><div style="font-size: 15px; line-height: 1.45">Авторская колода <span style="white-space: nowrap">Del’ Sol’ Tarot</span>.</div></div>
+<div class="reward" style="padding: 24px; background: var(--wine-800); border: 1px solid #E2C07A; border-radius: 16px; display: flex; flex-direction: column; gap: 8px"><div data-deco aria-hidden="true" style="font-family: 'Cormorant Garamond', serif; font-size: 34px; color: #E2C07A">4</div><div style="font-size: 15px; line-height: 1.45">Секретная шкатулка.</div></div>
+<div style="grid-column: 1 / -1; font-size: 14px; line-height: 1.6; color: #A89D8A">В шкатулке&nbsp;- особый авторский материал или обучение. Что именно, узнают только те, кому удастся её открыть. Я никогда не выставлю её содержимое на продажу. Ни за какие деньги.</div>
+</div>
+</div>
+<p class="secrets-coda" style="margin: 0; text-align: center; font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 3vw, 38px); font-style: italic; font-weight: 500; line-height: 1.2; color: #E2C07A">Некоторые знания в моей библиотеке придётся заслужить.</p>
+</div>
+</section>
+
+<!-- 7. AUTHOR -->
+<section id="author" style="position: relative; background: var(--velvet-950); color: #E9DDC8; padding: 96px 24px">
+<div class="av-v av3">
+<div class="av3-page av3-left">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; color: #F4EADB">Меня зовут <span style="font-style: italic; color: #E2C07A">Елена</span></h2>
+<p class="av-sub" style="margin: 0; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #E2C07A">Автор и создатель Del’ Sol’ Tarot</p>
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 24px; line-height: 1.4; color: #F4EADB">Более 17 лет я исследую Таро. Меня невероятно увлекает человеческая природа. Особенно та её часть, которую мы старательно прячем от окружающих и иногда весьма успешно от самих себя.</p>
+<p style="margin: 0">Мне интересно, насколько далеко способен зайти человек, который хорошо знает себя, понимает других людей и умеет просчитывать последствия собственных решений. Именно в этом направлении я исследую Таро.</p>
+<p style="margin: 0">При всей моей любви к мистике и эстетике сакрального способность самостоятельно мыслить я ценю значительно выше способности создавать вокруг себя загадочный ореол. Хотя, признаюсь, одно другому совершенно не мешает.</p>
+<blockquote class="av-quote av3-quote" style="margin: 10px 0 0; font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 3vw, 40px); font-style: italic; font-weight: 600; line-height: 1.15; color: #E2C07A">Знание даёт власть. В первую очередь&nbsp;- над собственной жизнью.</blockquote>
+</div>
+<div class="av3-page av3-right">
+<div class="av3-photo"><img src="assets/elena-2026-480.webp" srcset="assets/elena-2026-480.webp 480w, assets/elena-2026-960.webp 960w" sizes="(max-width: 760px) 92vw, 240px" width="960" height="1200" loading="lazy" decoding="async" alt="Елена, автор Del’ Sol’ Tarot" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; display: block"></div>
+<p style="margin: 0">Вы имеете право исследовать свои самые неудобные желания, признавать собственные амбиции, знакомиться со своей тенью и распоряжаться собственной силой по своему усмотрению.</p>
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-style: italic; font-weight: 600; line-height: 1.3; color: var(--wine-700)">Имеете право хотеть многого. И ещё больше.</p>
+<p style="margin: 0">Мне не интересно, создавать мастеров, зависимых от трактовок и чужих инструментов.</p>
+<p style="margin: 0">Мне гораздо интереснее однажды встретить вас в качестве человека, способного посмотреть на мой расклад, аргументированно со мной не согласиться и увидеть то, что ускользнуло даже от моего внимания.</p>
+<p style="margin: 0">Вот такой уровень свободы и мастерства я считаю достойным результатом передачи знаний.</p>
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 22px; font-style: italic; color: #2A1A1F">Добро пожаловать в мой мир Таро.</p>
+<p class="av-sign" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 38px; font-style: italic; font-weight: 500; line-height: 1; color: var(--wine-700)">Ellene Del’ Sol’</p>
 </div>
 </div>
 </section>
 
-<!-- 7. AUTHOR + APPROACH (3 варианта) -->
-<section id="author" style="position: relative; background: #F4EADB; color: #2A1A1F; padding: 72px 24px">
-<div style="position: absolute; top: 16px; right: 16px; z-index: 3; display: flex; align-items: center; gap: 4px; padding: 4px; background: rgba(42,26,31,0.85); border-radius: 999px; font-size: 12px">
-<span style="padding: 0 8px; color: #E2C07A">Вариант</span>
-<template data-for="avBtns" data-as="b">
-<button data-on="b.pick" aria-label="{{ b.aria }}" style="width: 28px; height: 28px; border-radius: 999px; border: none; cursor: pointer; font-family: Manrope, sans-serif; font-size: 12px; font-weight: 700; background: {{ b.bg }}; color: {{ b.fg }}">{{ b.n }}</button>
-</template>
-</div>
-<div data-if="av1" style="display: contents">
-<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 28px 44px; align-items: center">
-<div style="flex: 0 1 360px; max-width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: #E4D3B6; border: 1px solid #C9A35B; border-radius: 24px"><img src="assets/elena.jpg" alt="Елена, автор Del’ Sol’ Tarot" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block"></div>
-<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; color: #6E1F33">Об авторе</p>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.05">Меня зовут <span style="font-style: italic; color: #6E1F33">Елена</span></h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #3A2B2F; text-align: justify; hyphens: auto">Более 17 лет я исследую Таро как систему, возможности которой гораздо шире привычных представлений о ней. Мне важно раскрывать суть Таро, объяснять сложное простым языком и учить видеть больше, чем лежит на поверхности. Я отказалась от «школ» и «курсов» — так родилась эта платформа: гораздо бóльшая, чем просто обучение, и доступная и по удобству, и по стоимости.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<span style="padding: 7px 14px; background: #FFFFFF; border: 1px solid #D8C6A4; border-radius: 999px; font-size: 13px">✦ Без искусственной мистификации</span>
-<span style="padding: 7px 14px; background: #FFFFFF; border: 1px solid #D8C6A4; border-radius: 999px; font-size: 13px">✦ Критическое мышление и системность</span>
-<span style="padding: 7px 14px; background: #FFFFFF; border: 1px solid #D8C6A4; border-radius: 999px; font-size: 13px">✦ Видеть не только очевидное</span>
-<span style="padding: 7px 14px; background: #FFFFFF; border: 1px solid #D8C6A4; border-radius: 999px; font-size: 13px">✦ Интеллектуальная свобода</span>
-</div>
-<p style="margin: 4px 0 0; font-family: 'Cormorant Garamond', serif; font-size: 22px; font-style: italic; line-height: 1.3; color: #6E1F33">«Знание должно давать самостоятельность, силу и независимость».</p>
-</div>
-</div>
-</div>
-<div data-if="av2" style="display: contents">
-<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: flex-start">
-<div style="flex: 0 1 360px; max-width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: #E4D3B6; border: 1px solid #C9A35B; border-radius: 24px"><img src="assets/elena.jpg" alt="Елена, автор Del’ Sol’ Tarot" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block"></div>
-<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px; font-size: 15px; line-height: 1.65; color: #3A2B2F; text-align: justify; hyphens: auto">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; color: #6E1F33; text-align: left">Об авторе</p>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.05; color: #2A1A1F; text-align: left">Меня зовут <span style="font-style: italic; color: #6E1F33">Елена</span></h2>
-<p style="margin: 0">Уже более 17 лет я исследую Таро как систему, возможности которой гораздо шире привычных представлений о ней.</p>
-<p style="margin: 0">За годы практики я выработала собственный подход и накопила большой объём знаний и наработок. Мне важно раскрывать суть Таро, объяснять сложное простым языком, показывать взаимосвязи и учить видеть больше, чем лежит на поверхности.</p>
-<p style="margin: 0">Я за глубину, логику, системность, интеллектуальную свободу и самостоятельное мышление.</p>
-<p style="margin: 0">Я создала Del’ Sol’ Tarot, чтобы собрать свой опыт в одном пространстве и поделиться возможностью по-настоящему понять эту систему.</p>
-<p style="margin: 0">Я хотела сделать это доступным, интересным, удобным и отказалась от создания «школ» и «курсов» — так родилась эта платформа и стала гораздо бóльшим, чем просто обучение, но при этом абсолютно доступной и с точки зрения пользования пространством, и с точки зрения стоимости.</p>
-<p style="margin: 0">На сегодняшний день я абсолютно уверена: пространство Del’ Sol’ Tarot — лучшее, что может произойти с тем, кто решил освоить этот потрясающий, точный и, по правде говоря, очень земной и прикладной инструмент!</p>
-<div style="margin-top: 6px; padding: 22px 24px; background: #FFFFFF; border: 1px solid #D8C6A4; border-radius: 18px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; color: #6E1F33; text-align: left">Мой подход к Таро</div>
-<p style="margin: 0">Я за глубокие знания, корректный и практичный подход без искусственной мистификации. За критическое мышление, системность и применимость знаний в жизни.</p>
-<p style="margin: 0">За умение видеть не только очевидное, исследовать желания, противоречия, искушения и ресурсы, уметь ими управлять и использовать в жизни для развития, реализации и расширения.</p>
-<p style="margin: 0">За интеллектуальную свободу — способность мыслить, сопоставлять, видеть объёмно, глубоко и целостно и самостоятельно находить ответы вместо зависимости от второсортных трактовок.</p>
-<p style="margin: 0">Моя задача — не передать готовые значения и схемы, которым нужно слепо следовать, а дать знания и инструменты для настоящей качественной работы с системой Таро.</p>
-</div>
-<p style="margin: 4px 0 0; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-style: italic; line-height: 1.3; color: #6E1F33; text-align: left">«Знание должно давать самостоятельность, силу и независимость. Добро пожаловать в мой мир Таро».</p>
-</div>
-</div>
-</div>
-<div data-if="av3" style="display: contents">
-<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap-reverse; gap: 36px 56px; align-items: center">
-<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; color: #6E1F33">Об авторе</p>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(40px, 4.6vw, 60px); line-height: 1">Меня зовут <span style="font-style: italic; color: #6E1F33">Елена</span></h2>
-<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 24px; line-height: 1.35; color: #3A2B2F">Уже более 17 лет я исследую Таро как систему, возможности которой гораздо шире привычных представлений о ней.</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #4A3A3E; text-align: justify; hyphens: auto">Мне важно раскрывать суть Таро, объяснять сложное простым языком, показывать взаимосвязи и учить видеть больше, чем лежит на поверхности. Я отказалась от создания «школ» и «курсов» — так родилась эта платформа и стала гораздо бóльшим, чем просто обучение, но при этом абсолютно доступной и с точки зрения пользования пространством, и с точки зрения стоимости.</p>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
-<div style="padding: 14px 16px; background: #FFFFFF; border: 1px solid #D8C6A4; border-radius: 14px; font-size: 14px; line-height: 1.45"><b style="color: #6E1F33">Глубина</b><br>корректный подход без мистификации</div>
-<div style="padding: 14px 16px; background: #FFFFFF; border: 1px solid #D8C6A4; border-radius: 14px; font-size: 14px; line-height: 1.45"><b style="color: #6E1F33">Система</b><br>критическое мышление и применимость</div>
-<div style="padding: 14px 16px; background: #FFFFFF; border: 1px solid #D8C6A4; border-radius: 14px; font-size: 14px; line-height: 1.45"><b style="color: #6E1F33">Тень и ресурсы</b><br>видеть не только очевидное</div>
-<div style="padding: 14px 16px; background: #FFFFFF; border: 1px solid #D8C6A4; border-radius: 14px; font-size: 14px; line-height: 1.45"><b style="color: #6E1F33">Свобода</b><br>находить ответы самостоятельно</div>
-</div>
-</div>
-<div style="flex: 0 1 400px; max-width: 100%; position: relative">
-<div style="aspect-ratio: 4 / 5; overflow: hidden; background: #E4D3B6; border: 2px solid #C9A35B; border-radius: 220px 220px 24px 24px; box-shadow: 0 0 0 8px #F4EADB, 0 0 0 9px rgba(201,163,91,0.6)"><img src="assets/elena.jpg" alt="Елена, автор Del’ Sol’ Tarot" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block"></div>
-<div style="position: absolute; left: -24px; right: 24px; bottom: -28px; padding: 16px 20px; background: #6E1F33; border: 1px solid #C9A35B; border-radius: 16px; font-family: 'Cormorant Garamond', serif; font-size: 20px; font-style: italic; line-height: 1.3; color: #F4EADB">«Знание должно давать самостоятельность, силу и независимость»</div>
-</div>
+<!-- REVIEWS (утверждён вариант 4) -->
+<section id="reviews" style="position: relative; background: #F4EADB; color: #2A1A1F; padding: 96px 24px">
+<div class="rv-wrap">
+<h2 class="rv-title">Отзывы</h2>
+<div class="rv-v rv4" data-variant="4">
+<button type="button" class="rv4-card" data-rv="0" aria-haspopup="dialog" aria-controls="rv-dialog">
+<span class="rv4-q" aria-hidden="true">“</span>
+<span class="rv4-frag" aria-hidden="true"></span>
+<span class="rv4-more">Читать полностью</span>
+<span class="rv4-line" aria-hidden="true"></span>
+<span class="rv4-name">Марина, 35&nbsp;лет</span>
+<span class="rv4-cat">Индивидуальный расклад</span>
+<span class="rv4-read">Читать отзыв <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</button>
+<button type="button" class="rv4-card" data-rv="1" aria-haspopup="dialog" aria-controls="rv-dialog">
+<span class="rv4-q" aria-hidden="true">“</span>
+<span class="rv4-frag" aria-hidden="true"></span>
+<span class="rv4-more">Читать полностью</span>
+<span class="rv4-line" aria-hidden="true"></span>
+<span class="rv4-name">Анастасия, 32&nbsp;года</span>
+<span class="rv4-cat">Изучение Таро</span>
+<span class="rv4-read">Читать отзыв <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</button>
+<button type="button" class="rv4-card" data-rv="2" aria-haspopup="dialog" aria-controls="rv-dialog">
+<span class="rv4-q" aria-hidden="true">“</span>
+<span class="rv4-frag" aria-hidden="true"></span>
+<span class="rv4-more">Читать полностью</span>
+<span class="rv4-line" aria-hidden="true"></span>
+<span class="rv4-name">Александра, 41&nbsp;год</span>
+<span class="rv4-cat">Индивидуальный расклад</span>
+<span class="rv4-read">Читать отзыв <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</button>
+<button type="button" class="rv4-card" data-rv="3" aria-haspopup="dialog" aria-controls="rv-dialog">
+<span class="rv4-q" aria-hidden="true">“</span>
+<span class="rv4-frag" aria-hidden="true"></span>
+<span class="rv4-more">Читать полностью</span>
+<span class="rv4-line" aria-hidden="true"></span>
+<span class="rv4-name">Виктория, 38&nbsp;лет</span>
+<span class="rv4-cat">Изучение Таро</span>
+<span class="rv4-read">Читать отзыв <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</button>
 </div>
 </div>
 </section>
 
-<!-- 8. PRICE: NEW SUN -->
-<section id="price" style="background: radial-gradient(ellipse at 50% 30%, #2C5141 0%, #15291F 75%); padding: 104px 24px">
-<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; align-items: center">
-<div style="text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; color: #C9A35B">Специальное предложение</p>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(44px, 6vw, 80px); line-height: 1">«Новое <span style="font-style: italic; color: #E2C07A">Солнце</span>»</h2>
-<p style="margin: 0; max-width: 640px; font-size: 16px; line-height: 1.6; color: #C9BEAA">В честь рождения Del’ Sol’ Tarot — особые условия для тех, кто присоединится к платформе на этапе её рождения.</p>
+<!-- 8. PRICE: NEW SUN (утверждён вариант 5) -->
+<section id="price" style="position: relative; background: radial-gradient(ellipse at 50% 30%, var(--velvet-700) 0%, var(--velvet-900) 75%); padding: 104px 24px">
+<div class="ns-v ns5" data-variant="5">
+<div class="ns5-head">
+<h2>Новое <em>Солнце</em></h2>
+<p class="ns5-sub">Особые привилегии в честь рождения Del’ Sol’ Tarot</p>
+<p class="ns5-intro">Мне нравится мысль, что спустя годы, когда библиотека вырастет, у тех, кто пришёл в самом начале, всё ещё будут действовать их особые условия.</p>
 </div>
-<div style="width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 0; background: #F4EADB; color: #2A1A1F; border: 2px solid #C9A35B; border-radius: 28px; overflow: hidden">
-<div style="padding: 44px 40px; display: flex; flex-direction: column; gap: 18px">
-<div style="font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #6E1F33">Подписка на всю библиотеку</div>
-<div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 16px">
-<span style="font-family: 'Cormorant Garamond', serif; font-size: 72px; font-weight: 700; line-height: 1; color: #6E1F33">4 888 ₽</span>
-<span style="font-size: 16px; color: #4A3A3E">/ мес</span>
-<span style="font-size: 20px; text-decoration: line-through; color: #6F6266">7 777 ₽</span>
+<div class="ns5-cards">
+<div class="ns5-card ns5-sub-card">
+<h3>Подписка</h3>
+<p class="ns5-price"><span class="ns5-new">4&nbsp;888&nbsp;₽</span> <span class="ns5-per">в месяц</span> <span class="ns5-was">вместо <s>7&nbsp;777&nbsp;₽</s></span></p>
+<p>В подписку входят вся основная библиотека, все уровни мастерства, инструменты платформы, обновления и зашифрованные послания.</p>
+<button type="button" class="ns5-buy" data-tariff="subscription" aria-haspopup="dialog">КУПИТЬ ПОДПИСКУ</button>
 </div>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3A2B2F">Цена 4 888 ₽ фиксируется за каждым, кто оформит подписку в период действия предложения, и сохраняется на все последующие продления.</p>
-<a href="#" class="cta" style="text-decoration: none; text-align: center; padding: 20px 28px; background: #6E1F33; border-radius: 999px; font-size: 16px; font-weight: 700; letter-spacing: 0.08em; color: #F4EADB">ПОЛУЧИТЬ ДОСТУП ЗА 4 888 ₽</a>
-<p style="margin: 0; font-size: 13px; color: #6F6266">Все разделы открываются сразу после оплаты. Есть промокод друга? Скидка 30% на первый месяц.</p>
-</div>
-<div style="padding: 44px 40px; background: #6E1F33; color: #F4EADB; display: flex; flex-direction: column; gap: 16px">
-<div style="font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; line-height: 1.15">Три лекции приглашённых экспертов <span style="font-style: italic; color: #E2C07A">в подарок</span></div>
-<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #EBDDCB">Только для присоединившихся в период предложения. Расширят понимание Таро, себя и своего потенциала, помогут в создании контента и личного бренда таролога.</p>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<div style="padding: 14px 18px; border: 1px solid rgba(226,192,122,0.6); border-radius: 12px; font-size: 15px">✦ Психолог</div>
-<div style="padding: 14px 18px; border: 1px solid rgba(226,192,122,0.6); border-radius: 12px; font-size: 15px">✦ Астролог</div>
-<div style="padding: 14px 18px; border: 1px solid rgba(226,192,122,0.6); border-radius: 12px; font-size: 15px">✦ Контент-мейкер</div>
+<div class="ns5-card ns5-combo">
+<h3>«Комбо»<span class="ns5-sep"> · </span><span class="ns5-tag">Подписка и личное сопровождение</span></h3>
+<p class="ns5-price"><span class="ns5-new">34&nbsp;888&nbsp;₽</span> <span class="ns5-per">в месяц</span> <span class="ns5-was">вместо <s>37&nbsp;777&nbsp;₽</s></span></p>
+<p>Всё, что входит в подписку, и месяц работы лично со мной. Будем разбирать ваши расклады, ход ваших рассуждений и те самые детали, которые могли ускользнуть от вашего внимания.</p>
+<p class="ns5-note">Комбо с моим личным сопровождением является дополнительной возможностью, не является обязательным для успешного освоения материалов платформы и приобретается по желанию.</p>
+<button type="button" class="ns5-buy" data-tariff="combo" aria-haspopup="dialog">КУПИТЬ «КОМБО»</button>
 </div>
 </div>
+<div class="ns5-terms">
+<p class="ns5-auto">При автопродлении цена выбранного тарифа сохраняется. <span class="ns5-save">Экономия за 12 месяцев на любом тарифе — <span class="ns5-save-sum">34&nbsp;668&nbsp;₽</span>.</span></p>
+<time class="ns5-date" data-deco datetime="2027-01-17T17:17+03:00">17.01.2027 <span class="ns5-bar">|</span> 17:17 МСК</time>
+<p class="ns5-open">Платформа и продажи откроются 17 января 2027 года в 17:17 по московскому времени. В этот момент у вас откроется возможность оплатить и получить доступ к долгожданной платформе! Количество мест на особых условиях я не раскрываю. Стандартная цена может вернуться в любой момент. Успеет получить лучшее предложение и стать участником «Нового Солнца» тот, кто будет самым внимательным.</p>
 </div>
-<div style="width: 100%; box-sizing: border-box; padding: 32px 40px; background: #F4EADB; color: #2A1A1F; border: 2px solid #C9A35B; border-radius: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px">
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px">
-<div style="font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #6E1F33">По желанию, отдельно от подписки</div>
-<div style="font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 600; line-height: 1.1">Личное сопровождение</div>
-<div style="font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 700; color: #6E1F33">30 000 ₽ <span style="font-family: Manrope, sans-serif; font-size: 15px; font-weight: 500; color: #4A3A3E">/ мес</span></div>
-</div>
-<ul style="flex: 2 1 360px; margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; color: #3A2B2F">
-<li>Личная поддержка, ответы на вопросы, сопровождение в обучении и обратная связь</li>
-<li>Индивидуальные рекомендации</li>
-<li>До 5 ваших собственных раскладов в месяц с моим полноценным разбором</li>
-</ul>
-<a href="#" class="cta" style="flex: 0 0 auto; text-decoration: none; text-align: center; padding: 18px 30px; background: #6E1F33; border: 1px solid #C9A35B; border-radius: 999px; font-size: 15px; font-weight: 600; color: #F4EADB">Оформить сопровождение</a>
+<div class="ns5-gift">
+<h3>Три дополнительные лекции <em>в подарок</em></h3>
+<ul class="ns5-pros" data-deco aria-hidden="true"><li class="ns5-pro">Психолог</li><li class="ns5-pro">Астролог</li><li class="ns5-pro">Контент-мейкер</li></ul>
+<p>Только для участников «Нового Солнца» - лекции психолога, астролога и контент-мейкера о человеческой природе, личном потенциале, контенте и успешном развитии бренда таролога.</p>
 </div>
 </div>
 </section>
 
-<!-- 9. REFERRAL -->
-<section style="background: #1F3A30; padding: 88px 24px">
+<!-- 9. REFERRAL (временно скрыто: условия не согласованы; вернуть — REFERRAL = true) -->
+<template data-referral>
+<section id="solars" style="background: var(--velvet-800); padding: 88px 24px">
 <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px; align-items: center">
-<div style="display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; color: #C9A35B">Реферальная программа</p>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(34px, 4vw, 50px); line-height: 1.08">Делитесь — и получайте <span style="font-style: italic; color: #E2C07A">солары</span></h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #C9BEAA">У каждого пользователя есть персональный промокод, которым можно делиться с друзьями и знакомыми.</p>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
-<div style="padding: 22px; background: #F4EADB; color: #2A1A1F; border-radius: 16px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 700; line-height: 1; color: #6E1F33">−30%</div><div style="font-size: 14px; line-height: 1.45">новому пользователю на первый месяц подписки</div></div>
-<div style="padding: 22px; background: #F4EADB; color: #2A1A1F; border-radius: 16px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 700; line-height: 1; color: #6E1F33">500</div><div style="font-size: 14px; line-height: 1.45">соларов пригласившему за каждого нового подписчика</div></div>
+<div style="display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(34px, 4vw, 50px); line-height: 1.08"><span style="font-style: italic; color: #E2C07A">Солары</span></h2>
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-style: italic; line-height: 1.3; color: #E9DDC8">Да, у моей вселенной есть даже собственная валюта.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.8; color: #C9BEAA">Поделитесь персональным промокодом из личного кабинета. Друг получит <span class="sol-hl">30% скидки</span> на первый месяц при первой покупке, а вы&nbsp;- <span class="sol-hl">500 соларов</span> за каждого нового подписчика, который воспользуется кодом.</p>
 </div>
-</div>
-<div style="padding: 36px; border: 1px solid rgba(201,163,91,0.5); border-radius: 24px; display: flex; flex-direction: column; gap: 18px; background: rgba(15,30,23,0.5)">
-<div style="display: flex; align-items: center; gap: 16px">
+<div class="sol-card" style="padding: 36px; border: 1px solid rgba(201,163,91,0.5); border-radius: 24px; display: flex; flex-direction: column; gap: 18px; background: var(--velvet-card-deep)">
 <svg aria-hidden="true" width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="#E2C07A" stroke-width="1.6"><circle cx="24" cy="24" r="20"></circle><circle cx="24" cy="24" r="8"></circle><path d="M24 4v8 M24 36v8 M4 24h8 M36 24h8"></path></svg>
-<div style="font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600">Солары — внутренняя валюта</div>
-</div>
-<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.55; color: #E9DDC8">
-<li>1 солар = 1 ₽ скидки при продлении подписки</li>
-<li>Солары накапливаются на балансе личного кабинета</li>
-<li>Не сгорают и действуют бессрочно всё время существования платформы</li>
-</ul>
-<p style="margin: 0; font-size: 13px; color: #A89D8A">Скидка 30% доступна только новым пользователям при первой покупке.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #E9DDC8"><span class="sol-hl sol-hl-big">1 солар = 1 ₽</span> скидки при продлении. Солары действуют всё время, пока существует платформа.</p>
 </div>
 </div>
 </section>
-
-<!-- 10. EXTRA PRODUCTS (2 варианта, скрыто под кнопкой) -->
-<section style="position: relative; background: {{ evBg }}; padding: {{ evPad }}">
-<div style="position: absolute; top: 16px; right: 16px; z-index: 3; display: flex; align-items: center; gap: 4px; padding: 4px; background: rgba(42,26,31,0.85); border-radius: 999px; font-size: 12px">
-<span style="padding: 0 8px; color: #E2C07A">Вариант</span>
-<template data-for="evBtns" data-as="b">
-<button data-on="b.pick" aria-label="{{ b.aria }}" style="width: 28px; height: 28px; border-radius: 999px; border: none; cursor: pointer; font-family: Manrope, sans-serif; font-size: 12px; font-weight: 700; background: {{ b.bg }}; color: {{ b.fg }}">{{ b.n }}</button>
 </template>
-</div>
-<div data-if="ev1" style="display: contents">
+
+<!-- 10. EXTRA PRODUCTS: «Дополнительные продукты и услуги» (продукты под кнопкой «Подробнее») -->
+<section style="position: relative; background: var(--velvet-800); padding: 56px 24px 88px">
 <div style="max-width: 780px; margin: 0 auto; padding: 36px 40px; box-sizing: border-box; background: #F4EADB; color: #2A1A1F; border: 1px solid #C9A35B; border-radius: 24px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
-<p style="margin: 0; font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; color: #6E1F33">По желанию</p>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 32px; line-height: 1.1">Дополнительные продукты <span style="font-style: italic; color: #6E1F33">и услуги</span></h2>
-<p style="margin: 0; max-width: 520px; font-size: 15px; line-height: 1.6; color: #4A3A3E">Индивидуальный расклад от Елены и авторская колода Del’ Sol’ Tarot — отдельно от подписки.</p>
-<button data-on="toggleExtra" style="margin-top: 4px; min-height: 48px; padding: 12px 28px; background: transparent; border: 1.5px solid #6E1F33; border-radius: 999px; cursor: pointer; font-family: Manrope, sans-serif; font-size: 15px; font-weight: 600; color: #6E1F33">{{ extraLabel }}</button>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 32px; line-height: 1.1">Дополнительные продукты <span style="font-style: italic; color: var(--wine-700)">и услуги</span></h2>
+<button class="more-btn" data-ui data-on="toggleExtra" style="margin-top: 4px; min-height: 48px; padding: 12px 28px; border-radius: 999px; cursor: pointer; font-family: Manrope, sans-serif; font-size: 15px; font-weight: 600">{{ extraLabel }}</button>
 <div data-if="extra" style="display: contents">
-<div style="width: 100%; margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; text-align: left">
-<div style="padding: 22px 24px; background: #FFFFFF; border: 1px solid #D8C6A4; border-radius: 18px; display: flex; flex-direction: column; gap: 10px">
-<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600">Индивидуальный расклад</h3>
-<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3A2B2F; flex: 1">Вы можете заказать у меня индивидуальный расклад для себя. Для заказа свяжитесь со мной в Telegram.</p>
-<a href="#" style="text-decoration: none; font-size: 14px; font-weight: 600; color: #6E1F33">Написать в Telegram [ССЫЛКА] →</a>
+<div class="ex-grid">
+<div class="ex-card">
+<h3>Индивидуальный расклад Таро</h3>
+<p>Познакомьтесь с моей методологией на примере собственной жизненной ситуации.</p>
+<p>Расклад для вас сделаю лично я.</p>
+<a href="#" class="ex-link">СВЯЗАТЬСЯ СО МНОЙ В TELEGRAM</a>
 </div>
-<div style="padding: 22px 24px; background: #1F3A30; color: #F4EADB; border-radius: 18px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600">Авторская колода</h3><span style="padding: 4px 10px; border: 1px solid #E2C07A; border-radius: 999px; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: #E2C07A">Скоро</span></div>
-<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #E9DDC8; flex: 1">Скоро презентация и открытие продаж! Следите за анонсами в соцсетях и Telegram-канале.</p>
-<a href="#" style="text-decoration: none; font-size: 14px; font-weight: 600; color: #E2C07A">Подписаться на канал →</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div data-if="ev2" style="display: contents">
-<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; color: #2A1A1F">
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px; line-height: 1.1">Дополнительные продукты и услуги</h2>
-<p style="margin: 0; max-width: 560px; font-size: 14px; line-height: 1.5; color: #4A3A3E">Индивидуальный расклад от Елены и авторская колода Del’ Sol’ Tarot — отдельно от подписки.</p>
-<button class="cta" data-on="toggleExtra" style="margin-top: 4px; min-height: 44px; padding: 10px 26px; background: #6E1F33; border: 1.5px solid #C9A35B; border-radius: 999px; cursor: pointer; font-family: Manrope, sans-serif; font-size: 15px; font-weight: 500; color: #F4EADB">{{ extraLabel }}</button>
-<div data-if="extra" style="display: contents">
-<div style="width: 100%; max-width: 820px; margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; text-align: left">
-<div style="padding: 22px 24px; background: #FFFFFF; border: 1px solid #D8C6A4; border-radius: 18px; display: flex; flex-direction: column; gap: 10px">
-<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600">Индивидуальный расклад</h3>
-<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3A2B2F; flex: 1">Вы можете заказать у меня индивидуальный расклад для себя. Для заказа свяжитесь со мной в Telegram.</p>
-<a href="#" style="text-decoration: none; font-size: 14px; font-weight: 600; color: #6E1F33">Написать в Telegram [ССЫЛКА] →</a>
-</div>
-<div style="padding: 22px 24px; background: #1F3A30; color: #F4EADB; border-radius: 18px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600">Авторская колода</h3><span style="padding: 4px 10px; border: 1px solid #E2C07A; border-radius: 999px; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: #E2C07A">Скоро</span></div>
-<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #E9DDC8; flex: 1">Скоро презентация и открытие продаж! Следите за анонсами в соцсетях и Telegram-канале.</p>
-<a href="#" style="text-decoration: none; font-size: 14px; font-weight: 600; color: #E2C07A">Подписаться на канал →</a>
-</div>
+<div class="ex-card ex-dark">
+<h3>Авторская колода Del’ Sol’ Tarot</h3>
+<p>Однажды мне захотелось, чтобы мой мир Таро можно было взять в руки. Совсем скоро я представлю свою колоду. Анонсы презентации и начала продаж появятся на сайте, в соцсетях и Telegram.</p>
+<a href="#" class="ex-link">TELEGRAM-КАНАЛ</a>
 </div>
 </div>
 </div>
@@ -584,41 +717,146 @@ a{color:#E2C07A}a:hover{color:#F4EADB}
 </section>
 
 <!-- 11. FAQ -->
-<section id="faq" style="background: #15291F; padding: 96px 24px">
+<section id="faq" style="background: var(--velvet-900); padding: 96px 24px">
 <div style="max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
 <h2 style="margin: 0; text-align: center; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(34px, 4vw, 52px)">Часто задаваемые <span style="font-style: italic; color: #E2C07A">вопросы</span></h2>
 <div style="display: flex; flex-direction: column; border-top: 1px solid rgba(201,163,91,0.35)">
 <template data-for="faq" data-as="item">
 <div style="border-bottom: 1px solid rgba(201,163,91,0.35)">
-<button class="faq-q" data-on="item.toggle" style="width: 100%; min-height: 64px; padding: 20px 4px; display: flex; justify-content: space-between; align-items: center; gap: 16px; background: none; border: none; cursor: pointer; text-align: left; font-family: Manrope, sans-serif; font-size: 17px; font-weight: 600; color: #F4EADB">{{ item.q }}<span style="font-size: 24px; color: #E2C07A">{{ item.sign }}</span></button>
+<button class="faq-q" data-on="item.toggle" aria-expanded="{{ item.expanded }}" style="width: 100%; min-height: 64px; padding: 20px 4px; display: flex; justify-content: space-between; align-items: center; gap: 16px; background: none; border: none; cursor: pointer; text-align: left; font-family: Manrope, sans-serif; font-size: 17px; font-weight: 600; color: #F4EADB">{{ item.q }}<span aria-hidden="true" style="font-size: 24px; color: #E2C07A">{{ item.sign }}</span></button>
 <div data-if="item.open" style="display: contents">
-<div style="padding: 0 4px 24px; font-size: 15px; line-height: 1.7; color: #C9BEAA; white-space: pre-line">{{ item.a }}</div>
+<div class="faq-a" style="padding: 0 4px 24px; font-size: 15px; line-height: 1.7; color: #C9BEAA; white-space: pre-line">{{ item.a }}</div>
 </div>
 </div>
 </template>
 </div>
 <div style="display: flex; justify-content: center; margin-top: 8px">
-<button data-on="toggleFaqMore" style="min-height: 48px; padding: 12px 28px; background: transparent; border: 1.5px solid #C9A35B; border-radius: 999px; cursor: pointer; font-family: Manrope, sans-serif; font-size: 15px; font-weight: 500; color: #F4EADB">{{ faqMoreLabel }}</button>
+<button class="faq-more" data-on="toggleFaqMore" style="min-height: 48px; padding: 12px 28px; background: transparent; border: 1.5px solid #C9A35B; border-radius: 999px; cursor: pointer; font-family: Manrope, sans-serif; font-size: 15px; font-weight: 500; color: #F4EADB">{{ faqMoreLabel }}</button>
 </div>
 </div>
 </section>
 
 <!-- 12. FINAL CTA -->
-<section style="position: relative; overflow: hidden; background: #6E1F33; padding: 112px 24px">
+<section id="final" style="position: relative; overflow: hidden; background: var(--wine-section); padding: 112px 24px">
 <svg aria-hidden="true" width="620" height="620" viewBox="0 0 200 200" style="position: absolute; right: -180px; bottom: -220px; opacity: 0.16"><g fill="none" stroke="#E2C07A" stroke-width="0.6"><circle cx="100" cy="100" r="34"></circle><circle cx="100" cy="100" r="92"></circle><path d="M100 8 L104 60 L100 66 L96 60 Z M100 192 L104 140 L100 134 L96 140 Z M8 100 L60 96 L66 100 L60 104 Z M192 100 L140 96 L134 100 L140 104 Z"></path></g></svg>
 <div style="position: relative; max-width: 900px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; gap: 22px; align-items: center">
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(38px, 5.4vw, 72px); line-height: 1.02">Увидь больше. Пойми глубже. <span style="font-style: italic; color: #E2C07A">Научись владеть.</span></h2>
-<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #EBDDCB">За каждой картой — целый мир смыслов. За каждым раскладом — взаимосвязи, закономерности и сценарии, которые невозможно увидеть, ограничиваясь готовыми трактовками. Всё начинается с настоящего понимания системы.</p>
-<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-style: italic; color: #F4EADB">Тебе доступно гораздо больше. Пришло время это открыть.</p>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(36px, 4.6vw, 62px); line-height: 1.05">Однажды вы начнёте замечать то, <span style="font-style: italic; color: #E2C07A">мимо чего всю жизнь проходили</span></h2>
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-style: italic; line-height: 1.3; color: #F4EADB">В&nbsp;людях. В&nbsp;обстоятельствах. В&nbsp;собственных решениях.</p>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #EBDDCB">Начнёте видеть связи между событиями, которые прежде казались случайными. Замечать противоречия между словами и поступками. Находить возможности там, где раньше видели единственный вариант. И узнавать о себе вещи, которые меняют ваше представление о том, на что вы способны.</p>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #EBDDCB">И однажды обнаружите, что даже без колоды в руках смотрите на мир гораздо внимательнее, глубже и свободнее.</p>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #EBDDCB">Я собрала в одном пространстве знания, которым посвятила более 17 лет своей жизни. Теперь передаю их вам.</p>
+<div style="margin-top: 22px; display: flex; flex-direction: column; gap: 10px; align-items: center">
+<p class="final-brand" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; letter-spacing: 0.22em; color: #E2C07A">DEL’ SOL’ TAROT</p>
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: clamp(26px, 2.6vw, 32px); font-style: italic; line-height: 1.25; color: #F4EADB">Вам доступно гораздо больше, чем вы привыкли видеть.</p>
+</div>
 <a href="#price" class="cta-gold" style="text-decoration: none; padding: 20px 40px; background: #C9A35B; border-radius: 999px; font-size: 16px; font-weight: 700; letter-spacing: 0.08em; color: #2A1A1F">ПОЛУЧИТЬ ДОСТУП К ПЛАТФОРМЕ</a>
-<p style="margin: 0; font-size: 14px; color: #E2C07A">От первых знаний — к настоящему мастерству владения системой</p>
+<p class="final-price" style="margin: 0; font-size: 14px; color: #E2C07A">По специальному предложению «Новое Солнце» подписка стоит <strong>4&nbsp;888&nbsp;₽ в&nbsp;месяц</strong>, «Комбо» с личным сопровождением — <strong>34&nbsp;888&nbsp;₽ в&nbsp;месяц</strong>.</p>
 </div>
 </section>
 
-<footer style="background: #0F1E17; padding: 32px 24px; text-align: center; font-size: 13px; color: #A89D8A">DEL’ SOL’ TAROT · Елена · 2026</footer>
+<footer style="background: var(--velvet-950); padding: 32px 24px; text-align: center; font-size: 13px; color: #A89D8A">DEL’ SOL’ TAROT · Елена · 2026</footer>
 </div>
 </div>
+<dialog id="pay-dialog" class="pay" aria-labelledby="pay-title">
+<div class="pay-box">
+<button type="button" class="pay-x" data-close aria-label="Закрыть">×</button>
+<h2 id="pay-title" class="pay-title">Присоединиться к «Новому Солнцу»</h2>
+<p class="pay-tariff"><span data-tariff-name></span><br><span data-tariff-price></span></p>
+<a class="pay-opt" data-pay="tribute"><span class="pay-opt-t">Оплатить через Tribute</span><span class="pay-opt-s" data-pay-status></span></a>
+<a class="pay-opt" data-pay="support"><span class="pay-opt-t">Написать в поддержку</span><span class="pay-opt-s" data-pay-status></span></a>
+</div>
+</dialog>
+<dialog id="sales-dialog" class="pay" aria-labelledby="sales-title">
+<div class="pay-box">
+<button type="button" class="pay-x" data-close aria-label="Закрыть">×</button>
+<h2 id="sales-title" class="pay-title">Продажи ещё не открылись</h2>
+<p class="pay-tariff"><span data-tariff-name></span><br><span data-tariff-price></span></p>
+<p class="pay-note">Платформа и продажи откроются 17 января 2027 года в 17:17 по московскому времени. До этого момента оплата недоступна.</p>
+<button type="button" class="pay-ok" data-close>ПОНЯТНО</button>
+</div>
+</dialog>
+
+<dialog id="rv-dialog" class="rvd" aria-label="Отзывы">
+<div class="rvd-box">
+<button type="button" class="rvd-close" aria-label="Закрыть">×</button>
+<div class="rvd-track">
+<article class="rvd-slide" aria-roledescription="отзыв" aria-label="1 из 6">
+<div class="rvd-head"><span class="rvd-q" aria-hidden="true">“</span><span class="rvd-line" aria-hidden="true"></span><div class="rvd-who"><h2 class="rvd-name">Марина, 35 лет</h2><p class="rvd-cat">Индивидуальный расклад</p></div></div>
+<div class="rvd-body"><div class="rvd-text" tabindex="0">
+<p>Я очень хотела, чтобы Елена оказалась неправа. Прям очень. Первые минут 20 я сидела и думала, господи, женщина, ну что ты несёшь, ты меня вообще первый раз в жизни видишь)))</p>
+<p>А потом она практически дословно воспроизвела один наш с мужем разговор… И мне стало прям немножко не по себе.</p>
+<p>За полтора часа мы разобрали то, в чём я сама боялась себе признаться последние 4 года. Переслушивала запись раз пять, каждый раз слышу что-то новое.</p>
+</div></div>
+</article>
+<article class="rvd-slide" aria-roledescription="отзыв" aria-label="2 из 6">
+<div class="rvd-head"><span class="rvd-q" aria-hidden="true">“</span><span class="rvd-line" aria-hidden="true"></span><div class="rvd-who"><h2 class="rvd-name">Анастасия, 32 года</h2><p class="rvd-cat">Изучение Таро</p></div></div>
+<div class="rvd-body"><div class="rvd-text" tabindex="0">
+<p>У меня к Лене один вопрос. А ЧТО, ТАК МОЖНО БЫЛО ОБЪЯСНЯТЬ??? 😂</p>
+<p>Два года, три обучения, пять исписанных тетрадей. Я знала чуть ли не по 15 значений каждой карты и впадала в ступор, когда передо мной лежало больше трёх.</p>
+<p>А тут я наконец поняла, откуда эти значения вообще берутся и почему одна и та же карта в двух практически одинаковых раскладах может говорить о совершенно разных вещах. У меня теперь любимое развлечение&nbsp;- брать незнакомые колоды и разбирать их самостоятельно✨</p>
+</div></div>
+</article>
+<article class="rvd-slide" aria-roledescription="отзыв" aria-label="3 из 6">
+<div class="rvd-head"><span class="rvd-q" aria-hidden="true">“</span><span class="rvd-line" aria-hidden="true"></span><div class="rvd-who"><h2 class="rvd-name">Александра, 41 год</h2><p class="rvd-cat">Индивидуальный расклад</p></div></div>
+<div class="rvd-body"><div class="rvd-text" tabindex="0">
+<p>Обратилась к Елене по рекомендации партнёра. Предстояло принять решение об инвестициях в новый проект.</p>
+<p>Меня приятно удивило, насколько хорошо она ориентируется в бизнес-процессах. Рассмотрели три сценария на ближайший год, отдельно разобрали каждого из потенциальных партнёров, распределение ответственности и финансовые риски. По итогам встречи я внесла существенные изменения в условия сотрудничества.</p>
+<p>Особенно ценю, что Елена аргументирует каждый свой вывод, открывает глаза на очень значимые (при том скрытые) процессы. Для меня это принципиально.</p>
+</div></div>
+</article>
+<article class="rvd-slide" aria-roledescription="отзыв" aria-label="4 из 6">
+<div class="rvd-head"><span class="rvd-q" aria-hidden="true">“</span><span class="rvd-line" aria-hidden="true"></span><div class="rvd-who"><h2 class="rvd-name">Виктория, 38 лет</h2><p class="rvd-cat">Изучение Таро</p></div></div>
+<div class="rvd-body"><div class="rvd-text" tabindex="0">
+<p>Я сама консультирую с 2019 года и, признаться, давно не испытывала такого профессионального восторга! Иногда ставила видео на паузу и пыталась самостоятельно проследить, как Елена пришла к тому или иному выводу. У неё совершенно потрясающая способность замечать взаимосвязи между, казалось бы, второстепенными деталями.</p>
+<p>Отдельная благодарность за методику построения собственных раскладов. Из моего рабочего арсенала исчезли человек двадцать авторов готовых схем, да и вообще пришло понимание, что готовые схемы&nbsp;- это моветон. Научилась сама под каждого клиента делать такие, что просто шедеврально раскрывают вопрос😊 икс тысяча к профессионализму и глубине!</p>
+<p>Подняла стоимость с 3к до 7к за вопрос, клиентов стало больше, уверенности больше, точность раскладов 10 из 10, ну и денег, естественно, стало сильно больше🫰🏽безграничная благодарность Елене&nbsp;- моему Учителю, моему главному примеру, ориентиру для роста и развития!</p>
+</div></div>
+</article>
+<article class="rvd-slide" aria-roledescription="отзыв" aria-label="5 из 6">
+<div class="rvd-head"><span class="rvd-q" aria-hidden="true">“</span><span class="rvd-line" aria-hidden="true"></span><div class="rvd-who"><h2 class="rvd-name">Юлия, 30 лет</h2><p class="rvd-cat">Индивидуальный расклад</p></div></div>
+<div class="rvd-body"><div class="rvd-text" tabindex="0">
+<p>Вообще я шла узнать вернётся ли мой бывший. В итоге мы выяснили зачем мне так отчаянно понадобился обратно человек от которого я сама же ночью уезжала на такси с двумя чемоданами и котом😂</p>
+<p>Елен, я бы честно заплатила ещё отдельно за возможность посмотреть как работает ваша голова. Потому что как мы от одного мужика дошли до того почему я третий раз подряд выбираю один и тот же сценарий даже в работе, каждый раз теряю деньги и уже два раза возвращалась из эмиграции обратно, так и не сумев закрепится в новой стране, для меня до сих пор загадка.</p>
+<p>А он кстати в итоге вернулся. Только оно мне уже не надо))))</p>
+<p>В этот раз мне уже дали ВНЖ и в целом я полностью сосредоточена на своем проекте) Кстати, я не рассказывала же вам и не поблагодарили за это! Мы уже сделали 2 крупных запуска, а одна из веток проекта стала наконец приносить уже неплохой пассивный доход! Вот😌</p>
+<p>Большое вам человеческое спасибо! Ваша работа пример того, как одна консультация может полностью изменить и человека, и его жизнь!</p>
+</div></div>
+</article>
+<article class="rvd-slide" aria-roledescription="отзыв" aria-label="6 из 6">
+<div class="rvd-head"><span class="rvd-q" aria-hidden="true">“</span><span class="rvd-line" aria-hidden="true"></span><div class="rvd-who"><h2 class="rvd-name">Екатерина, 22 года</h2><p class="rvd-cat">Изучение Таро</p></div></div>
+<div class="rvd-body"><div class="rvd-text" tabindex="0">
+<p>Ленаааа я сейчас свела месяц и сижу реву 🥹 я работала всего 2 недели.. Начало месяца была у мамы в деревне и ничего не делала, проводила время с родными) В итоге 16 консультаций, 48 тысяч рублей. Я ещё в августе у тебя спрашивала нормально ли брать 500 рублей за расклад, потому что мне казалось что я недостаточно хорошо умею.</p>
+<p>И самое смешное что я вообще не собиралась этим зарабатывать.</p>
+<p>Я хотела научиться раскладывать себе хорошо и подружкам. А сейчас у меня на следующую неделю уже 4 записи и две из них по рекомендации, а это неделя забита полностью и ещё только понедельник😭❤️</p>
+<p>С 27го года подниму ещё стоимость, чувствую что пора, так как людей все больше и больше. Спасибо тебе за всё🙏🏽</p>
+</div></div>
+</article>
+</div>
+<div class="rvd-nav">
+<button type="button" class="rvd-arrow rvd-prev" aria-label="Предыдущий отзыв"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<span class="rvd-count" aria-live="polite">1 / 6</span>
+<button type="button" class="rvd-arrow rvd-next" aria-label="Следующий отзыв"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+</div>
+</dialog>
+
+<!-- SOUND -->
+<audio id="bg-music" src="assets/audio/volshebnyj-veter-4.mp3" loop preload="none"></audio>
+<button type="button" id="snd" class="snd snd-muted" aria-label="Включить звук"><svg class="snd-ic-on" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="snd-ic-off" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+<!-- /SOUND -->
 <script>
+// Ссылки оплаты «Нового Солнца» — отдельно для каждого тарифа. Пока не предоставлены — варианты в окне неактивны.
+const PAY_LINKS = {
+  subscription: { tribute: '' },
+  combo: { tribute: '' },
+  support: ''
+};
+const TARIFFS = {
+  subscription: { name: 'Подписка', price: '4 888 ₽ в месяц' },
+  combo: { name: '«Комбо» · Подписка и личное сопровождение', price: '34 888 ₽ в месяц' }
+};
+// Открытие продаж: 17.01.2027 17:17 по Москве. Ограничение на сайте не заменяет настройку дат в платёжном сервисе.
+const SALES_OPEN = Date.parse('2027-01-17T17:17:00+03:00');
 
 class DCLogic {
   constructor(props) { this.props = props || {}; this.state = {}; }
@@ -626,58 +864,63 @@ class DCLogic {
 }
 
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { open: 0, prog: false, av: 1, ev: 1, fw: 5, hv: 3, extra: false, faqMore: false }; }
+  constructor(props) { super(props); this.state = { open: 0, mex: false, mexAnim: false, extra: false, faqMore: false }; }
   renderVals() {
+    // Вопросы и ответы — дословно из «лэнд.docx», в авторском порядке (сверка: tests/fixtures/faq-land.json).
     const data = [
-      ['Что такое Del’ Sol’ Tarot?', 'Это авторская платформа для изучения Таро. Внутри — огромная исчерпывающая, идеально выстроенная библиотека видеоуроков, конспектов, гайдов, схем, практических разборов и материалов на основе моего более чем 17-летнего опыта.'],
-      ['Как устроена платформа?', 'Все материалы распределены по тематическим разделам. После оплаты открывается доступ ко всей библиотеке. В личном кабинете есть приветственное видео и рекомендованная маршрутная карта для знакомства с платформой.'],
-      ['Нужно ли изучать материалы последовательно?', 'Нет. Все разделы доступны сразу. Вы самостоятельно выбираете темы, порядок и темп изучения, можете возвращаться к материалам в любое время действия подписки.'],
-      ['Для новичков или опытных практиков?', 'Для любого уровня. Можно начинать с нуля или использовать библиотеку для углубления знаний, расширения практики и знакомства с авторской методологией.'],
-      ['Будет ли практика?', 'В библиотеке есть практические разборы, схемы раскладов, примеры из моей практики и материалы для самостоятельной тренировки. Моя задача — помочь не просто запоминать значения, а научиться самостоятельно анализировать карты и видеть взаимосвязи.'],
-      ['Как долго сохраняется доступ?', 'Доступ предоставляется на период оплаченной подписки. При её продлении доступ к платформе сохраняется. Все материалы открыты сразу, ничего не нужно проходить или разблокировать последовательно.'],
-      ['Будут ли появляться новые материалы?', 'Да. Библиотека будет пополняться видеоуроками, конспектами, гайдами, практическими разборами и другими авторскими материалами. В разделе «Новые материалы» также будут появляться дополнительные зашифрованные послания.'],
-      ['Сколько стоит подписка?', 'Стандартная стоимость — 7 777 ₽ в месяц.\nВ честь рождения платформы действует предложение «Новое Солнце» — 4 888 ₽ в месяц. Для оформивших подписку в период предложения эта цена фиксируется на все последующие продления.'],
-      ['Что входит в предложение «Новое Солнце»?', 'Специальная стоимость подписки с её фиксацией и три лекции от приглашённых экспертов: психолога, астролога и контент-мейкера.'],
-      ['Что такое солары?', 'Солары — внутренняя валюта платформы. За каждого нового пользователя, оформившего подписку по вашему промокоду, начисляется 500 соларов. Один солар равен одному рублю скидки при продлении. Солары не сгорают и действуют всё время существования платформы.'],
-      ['Как работает реферальная программа?', 'У каждого пользователя есть персональный промокод. Новый пользователь получает 30% скидки на первый месяц, а пригласивший — 500 соларов. Скидка доступна только новым пользователям при первой покупке.'],
-      ['Что такое зашифрованные послания?', 'Это игровая механика: части послания спрятаны в материалах платформы, буквально как крестражи. Собранную расшифровку можно отправить на ручную проверку. После подтверждения правильного ответа предлагается выбрать одну из четырёх наград: личный расклад, консультацию, колоду или «секретную шкатулку».'],
-      ['Обязательно ли покупать личное сопровождение?', 'Нет. Это отдельная услуга стоимостью 30 000 ₽ в месяц для тех, кому нужна личная поддержка, обратная связь, ответы на вопросы и разбор до пяти собственных раскладов в месяц.'],
-      ['Можно ли заказать личный расклад или купить авторскую колоду?', 'Да. Индивидуальные расклады и колода Del’ Sol’ Tarot доступны для отдельной покупки. Подробности и условия заказа размещены на соответствующих страницах.'],
-      ['Зачем мне платформа, если можно изучать Таро бесплатно?', 'Информации действительно много, но её количество не равно качеству и целостности знаний. Нет единой последовательной системы, без которой невозможно практиковать Таро так, чтобы на расклады действительно можно было опираться. Разрозненность. Поверхностные трактовки. Трактовок на самом деле десятки и сотни для одной только карты (не говоря об их сочетаниях) в зависимости от запроса. И да, их не нужно учить — их нужно ПОНИМАТЬ.\nНайти истинные значения Таро практически невозможно ни в сети, ни в книгах: даже оригинал книги Артура Уэйта, на которую опирается практически всё русскоязычное сообщество тарологов, не переведён корректно — он буквально переписан «под себя» с полным искажением текста и «отсебятиной» переводчицы. Я собрала в одном пространстве корректную каноническую информацию, собственную методологию, 17+ лет опыта и материалы, которые помогают ясно и чисто работать с Таро и не ошибаться.\nМожно годами собирать знания по крупицам, но так и не быть уверенным в собственных раскладах. А можно воспользоваться уже проделанной работой и сосредоточиться на понимании Таро.'],
-      ['Нужен ли особый дар, чтобы изучать Таро?', 'Нет. Таро — система со своей структурой, символизмом и закономерностями, построенная в том числе на законах, которые стоят у руля нашего мира. Её можно изучать через знания, наблюдения, анализ и практику. Не нужны сверхспособности, посвящения или особая предрасположенность. И уж тем более «эгрегоры», «сущности» и «контракты».'],
-      ['Правда ли, что накажут за использование Таро?', 'Правда ли, что накажут за использование математики? Физики? Может быть, астрономии? А психологии? Ой, а может быть, медицины? (Хотя раньше за это, помнится, сжигали.) Продолжите список сами. Туда же вопросы про самопрограммирование, «судьбу прогадаешь» и прочую ересь.\nТаро — инструмент для работы с глубокими архетипическими вопросами и всем тем, что подчиняется законам: люди, внешний и внутренний мир, наша жизнь, выборы, причинно-следственные связи, отношения. Это не магия и, скажу по секрету, даже не эзотерика. В общем — не маленькие уже, думаем головой.']
+      ["Чем платформа отличается от обычного курса?","Вы получаете доступ ко всей основной базе знаний и инструментам сразу, самостоятельно определяете маршрут изучения Таро и можете использовать платформу в качестве постоянного рабочего пространства.\n\nБолее того, такой формат позволил мне создать доступное по стоимости и комфортное по оплате пространство с исчерпывающими материалами, необходимыми для глубокого и качественного изучения Таро, а также сделать это четко, структурно, системно и максимально удобно для вас.\n\nВсе возможности, которые даёт платформа, просто невозможно было бы дать, будь это просто курс. Платформа - это значительно больше, чем просто обучение.\n\nБиблиотека будет регулярно расширяться, а доступ к материалам сохраняется на протяжении оплаченного периода подписки."],
+      ["Для новичков или практикующих тарологов?","Для любого уровня подготовки. От первого знакомства с колодой до профессиональных тонкостей интерпретации, авторских методов работы и сложных практических разборов."],
+      ["Обязательно ли изучать материалы последовательно?","Нет. В личном кабинете предусмотрены приветственное видео, обзор инструментов и рекомендованная маршрутная карта. Следовать ей необязательно. Хотя и желательно, если вы новичок."],
+      ["Будет ли практика?","Разумеется. Внутри вас ждут реальные расклады, примеры из моей практики, готовые схемы, алгоритмы работы и материалы для самостоятельной тренировки.\n\nОвладеть Таро исключительно просмотром видео невозможно."],
+      ["Зачем мне платформа, если можно изучать Таро бесплатно в открытых источниках?","Бесплатно можно изучить практически всё. В теории даже медицину)\n\nВопрос заключается в качестве источников, количестве затраченного времени и вашей способности отличить фундаментальные знания от чужих фантазий. А самое главное - в системе, структуре, целостности и полноте материалов. Не говоря уже об удобном интерфейсе, который служит комфортному, интересному и понятному изучению по шагам.\n\nЯ уже молчу о том, сколько вопросов у меня вызывают некоторые русскоязычные переводы трудов того же Артура Уэйта, на которые опирается значительная часть сообщества тарологов.\n\nА ведь именно на основании таких источников люди годами формируют собственное понимание системы, создают образовательные продукты и передают эти знания дальше.Да и вообще практикуют Таро с клиентами.\n\nВ Del’ Sol’ Tarot я собрала результаты многолетнего изучения источников, собственную методологию, практические наблюдения и профессиональные инструменты.\n\nМожно годами и даже десятилетиями собирать знания по крупицам, продолжая сомневаться в собственных раскладах.\n\nМожно воспользоваться уже проделанной мной работой и сосредоточиться непосредственно на овладении Таро."],
+      ["Нужен ли особый дар для изучения Таро?","Нет.\n\nТаро имеют собственную структуру, символику и закономерности, которые можно изучить посредством знаний, наблюдений, анализа и практики. Они построены на законах, которым подчиняется наш мир и наша жизнь.\n\nДля этого совершенно необязательно обладать сверхспособностями, проходить посвящения или иметь «соответствующую родословную».\n\nИ уж тем более не нужно заключать какие-либо «контракты с сущностями» и «подключаться к эгрегорам»."],
+      ["Правда ли, что за использование Таро накажут?","Правда ли, что могут наказать за использование математики? Физики? Астрономии? Психологии? Ой, а может быть, медицины?\n\nХотя раньше за некоторые научные изыскания, помнится, действительно сжигали.\n\nТуда же отнесём страшилки про «судьбу прогадаешь» и прочие прелести искусственной мистификации.\n\nДля меня Таро - инструмент работы с глубокими архетипическими вопросами и закономерностями человеческой жизни. Наш внутренний и внешний мир, выборы, отношения, причинно-следственные связи.\n\nИ, скажу вам по секрету, я даже к эзотерике, в привычном её понимании, Таро не отношу.\n\nОх, чувствую, как у тех, кто понапустил на себя флера великой избранности и сакрального вИдения, сейчас подгорает.\n\nВ общем, не маленькие уже. Думаем головой."],
+      ["Можно ли делать расклады самому себе?","Можно. И я настоятельно рекомендую освоить этот навык.\n\nПравда, здесь вам предстоит познакомиться с одним из самых искусных иллюзионистов, с которыми вы когда-либо сталкивались.\n\nС собственной психикой.\n\nУдивительно, насколько изобретательным становится человек в интерпретации карт, когда ему очень хочется получить определённый ответ.\n\nИменно поэтому мы уделим особое внимание объективности, логике интерпретации и проверке собственных выводов."],
+      ["Как долго сохраняется доступ?","На протяжении оплаченного периода подписки. При продлении доступ сохраняется."],
+      ["Будут ли появляться новые материалы?","Да. Библиотека будет пополняться видеоуроками, конспектами, гайдами, практическими разборами и авторскими исследованиями. Вместе с обновлениями будут появляться и новые зашифрованные послания."],
+      ["Сколько стоит подписка?","В период действия предложения «Новое Солнце» доступны два тарифа.\n\nПодписка — 4 888 ₽ в месяц вместо 7 777 ₽.\n\n«Комбо» — 34 888 ₽ в месяц вместо 37 777 ₽. В эту сумму уже входят подписка (4 888 ₽) и личное сопровождение (30 000 ₽).\n\nНа обоих тарифах вы получаете три дополнительные лекции в подарок. При автопродлении цена выбранного тарифа сохраняется. При разовой оплате продлить доступ можно будет по стоимости, действующей на момент следующей покупки."],
+      ["Нужно ли оплачивать продвинутые разделы отдельно?","Нет. Все разделы и уровни изучения Таро входят в стоимость подписки.\n\nИндивидуальные расклады приобретаются отдельно. Авторская колода станет доступна для приобретения после официальной презентации."],
+      ["Как оформить личное сопровождение?","Выберите «Комбо» в разделе «Новое Солнце». Одним платежом вы оплачиваете и доступ к платформе, и личное сопровождение на один и тот же срок. Заранее оформлять подписку не нужно. Отдельно сопровождение не продаётся."],
+      ["Что такое солары?","Внутренняя валюта Del’ Sol’ Tarot. За каждого нового подписчика, оформившего подписку по вашему промокоду, вам начисляется 500 соларов.\n\nОдин солар равен одному рублю скидки при продлении подписки.", 'referral'],
+      ["Что представляют собой зашифрованные послания?","Фрагменты посланий, спрятанные мной в материалах платформы. За правильную расшифровку вы сможете выбрать одну из четырёх наград - индивидуальный расклад, консультацию, авторскую колоду или доступ к секретной шкатулке."],
+      ["Можно ли отдельно приобрести содержимое секретной шкатулки?","Нет.\n\nИсключений не предусмотрено."],
     ];
-    // главные вопросы сначала (индексы в data), остальное под кнопкой «Ещё вопросы»
-    const order = [0, 1, 2, 3, 4, 7, 8, 5, 15, 6, 9, 10, 11, 12, 13, 14, 16];
+    // авторский порядок; первые MAIN вопросов видны сразу, остальные — под кнопкой «Ещё вопросы»
+    const order = data.map((_, i) => i).filter((i) => REFERRAL || data[i][2] !== 'referral');
     const MAIN = 9;
+    // шаблон пересоздаёт узлы при перерисовке — возвращаем клавиатурный фокус на элемент с тем же номером
+    const refocus = (sel, k) => setTimeout(() => { const el = document.querySelectorAll(sel)[k]; if (el) el.focus({ preventScroll: true }); }, 0);
     const shown = order.slice(0, this.state.faqMore ? order.length : MAIN);
     const open = this.state.open;
-    const prog = this.state.prog;
-    const av = this.state.av;
+    // Пример VI Жезлов: анимация появления только в отрисовке сразу после раскрытия или смены варианта.
+    const mex = this.state.mex, mexAnim = this.state.mexAnim;
+    this.state.mexAnim = false;
     return {
-      av1: av === 1, av2: av === 2, av3: av === 3,
-      avBtns: [1, 2, 3].map((n) => ({ n: n, aria: 'Вариант ' + n, bg: av === n ? '#C9A35B' : 'transparent', fg: av === n ? '#2A1A1F' : '#F4EADB', pick: () => this.setState({ av: n }) })),
-      hv1: this.state.hv === 1, hv2: this.state.hv === 2, hv3: this.state.hv === 3,
-      hvBtns: [1, 2, 3].map((n) => ({ n: n, aria: 'Вариант ' + n, bg: this.state.hv === n ? '#C9A35B' : 'transparent', fg: this.state.hv === n ? '#2A1A1F' : '#F4EADB', pick: () => this.setState({ hv: n }) })),
-      fw1: this.state.fw === 1, fw2: this.state.fw === 2, fw3: this.state.fw === 3, fw4: this.state.fw === 4, fw5: this.state.fw === 5,
-      fwBg: this.state.fw === 4 ? '#6E1F33' : '#15291F',
-      fwBtns: [1, 2, 3, 4, 5].map((n) => ({ n: n, aria: 'Вариант ' + n, bg: this.state.fw === n ? '#C9A35B' : 'transparent', fg: this.state.fw === n ? '#2A1A1F' : '#F4EADB', pick: () => this.setState({ fw: n }) })),
-      ev1: this.state.ev === 1, ev2: this.state.ev === 2,
-      evBg: this.state.ev === 1 ? '#1F3A30' : '#F4EADB',
-      evPad: this.state.ev === 1 ? '56px 24px 88px' : '32px 24px',
-      evBtns: [1, 2].map((n) => ({ n: n, aria: 'Вариант ' + n, bg: this.state.ev === n ? '#C9A35B' : 'transparent', fg: this.state.ev === n ? '#2A1A1F' : '#F4EADB', pick: () => this.setState({ ev: n }) })),
+      mex: mex,
+      mexCls: mexAnim ? 'mex-anim' : '',
+      mexExpanded: mex ? 'true' : 'false',
+      mexLabel: mex ? 'Скрыть пример' : 'Посмотреть пример',
+      mexRot: mex ? 180 : 0,
+      toggleMex: () => {
+        const opening = !this.state.mex;
+        this.setState({ mex: opening, mexAnim: opening });
+        refocus('section.manifest .mex-toggle', 0);
+        if (opening) setTimeout(() => {
+          const el = document.getElementById('manifest-example'); if (!el) return;
+          const top = el.getBoundingClientRect().top;
+          if (top > innerHeight * 0.7) scrollBy({ top: top - innerHeight * 0.3, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        }, 30);
+      },
       extra: this.state.extra,
       extraLabel: this.state.extra ? 'Скрыть' : 'Подробнее',
       toggleExtra: () => this.setState({ extra: !this.state.extra }),
-      prog: prog,
-      progLabel: prog ? 'Скрыть программу' : 'Посмотреть программу',
-      toggleProg: () => this.setState({ prog: !prog }),
       faqMore: this.state.faqMore,
       faqMoreLabel: this.state.faqMore ? 'Свернуть' : 'Ещё вопросы (' + (order.length - MAIN) + ')',
-      toggleFaqMore: () => this.setState({ faqMore: !this.state.faqMore }),
+      toggleFaqMore: () => { this.setState({ faqMore: !this.state.faqMore }); refocus('#faq .faq-more', 0); },
       faq: shown.map((i) => [data[i], i]).map(([d, i]) => ({
         q: d[0], a: d[1], open: open === i, sign: open === i ? '−' : '+',
-        toggle: () => this.setState({ open: open === i ? -1 : i })
+        expanded: open === i ? 'true' : 'false',
+        toggle: () => { this.setState({ open: open === i ? -1 : i }); refocus('#faq .faq-q', shown.indexOf(i)); }
       }))
     };
   }
@@ -743,9 +986,255 @@ function nextOutside(walker, node) {
   return null;
 }
 const app = document.getElementById('app');
+// Реферальная программа (солары, промокоды, скидка 30%) временно скрыта: условия не согласованы.
+// Разметка лежит в <template data-referral>, вопрос FAQ помечен 'referral'. Вернуть — REFERRAL = true.
+const REFERRAL = false;
+if (REFERRAL) document.querySelectorAll('template[data-referral]').forEach((t) => t.replaceWith(t.content));
 function render() { bind(app, comp.renderVals()); }
+// Отзывы, вариант 4: карточки открывают окно-слайдер с нужным отзывом.
+(() => {
+  const d = document.getElementById('rv-dialog');
+  const track = d.querySelector('.rvd-track');
+  const slides = Array.from(d.querySelectorAll('.rvd-slide'));
+  const prev = d.querySelector('.rvd-prev'), next = d.querySelector('.rvd-next'), count = d.querySelector('.rvd-count');
+  const html = document.documentElement;
+  let idx = 0, opener = null, y = 0, target = null; // target — куда идёт программная прокрутка
+  const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+  // высота окна следует за текущим отзывом (длинный упирается в предел и прокручивается внутри)
+  const fit = () => { track.style.height = slides[idx].offsetHeight + 'px'; };
+  const apply = () => {
+    slides.forEach((s, k) => { const cur = k === idx; s.toggleAttribute('data-current', cur); s.inert = !cur; });
+    count.textContent = (idx + 1) + ' / ' + slides.length;
+    prev.disabled = idx === 0; next.disabled = idx === slides.length - 1;
+    if (document.activeElement && document.activeElement.disabled) (idx === 0 ? next : prev).focus();
+    fit();
+  };
+  const go = (i) => {
+    if (i < 0 || i >= slides.length || i === idx) return;
+    idx = i; apply();
+    target = i;
+    track.scrollTo({ left: i * track.clientWidth, behavior: smooth() });
+  };
+  track.addEventListener('scroll', () => {
+    if (!d.open) return;
+    if (target !== null) { if (Math.abs(track.scrollLeft - target * track.clientWidth) < 2) target = null; return; }
+    const i = Math.round(track.scrollLeft / track.clientWidth);
+    if (i !== idx && Math.abs(track.scrollLeft - idx * track.clientWidth) > track.clientWidth / 2) { idx = i; apply(); }
+  }, { passive: true });
+  const open = (i, card) => {
+    opener = card; y = scrollY;
+    const sw = innerWidth - html.clientWidth;
+    html.classList.add('rv-lock');
+    if (sw > 0) html.style.paddingRight = sw + 'px';
+    d.showModal();
+    track.style.transition = 'none';
+    idx = i; apply(); target = null;
+    void track.offsetHeight; track.style.transition = '';
+    track.scrollTo({ left: i * track.clientWidth, behavior: 'instant' });
+    slides[i].querySelector('.rvd-text').scrollTop = 0;
+    d.querySelector('.rvd-close').focus();
+  };
+  d.addEventListener('close', () => {
+    html.classList.remove('rv-lock'); html.style.paddingRight = '';
+    if (scrollY !== y) scrollTo({ top: y, behavior: 'instant' });
+    if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+  });
+  d.addEventListener('click', (e) => {
+    if (e.target === d || e.target.closest('.rvd-close')) { d.close(); return; }
+    if (e.target.closest('.rvd-prev')) go(idx - 1);
+    if (e.target.closest('.rvd-next')) go(idx + 1);
+  });
+  d.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
+  });
+  addEventListener('resize', () => { if (d.open) { fit(); track.scrollTo({ left: idx * track.clientWidth, behavior: 'instant' }); } });
+  document.getElementById('reviews').addEventListener('click', (e) => {
+    const card = e.target.closest('.rv4-card');
+    if (card) open(+card.dataset.rv, card);
+  });
+})();
+// Отзывы, вариант 4, телефон: в карточке — начало того же отзыва из окна; затухание, только если текст не помещается.
+(() => {
+  const slides = document.querySelectorAll('#rv-dialog .rvd-slide');
+  const frags = [];
+  document.querySelectorAll('.rv4-card').forEach((c) => {
+    const f = c.querySelector('.rv4-frag');
+    slides[+c.dataset.rv].querySelectorAll('.rvd-text p').forEach((p) => {
+      const s = document.createElement('span'); s.className = 'rv4-p'; s.textContent = p.textContent; f.appendChild(s);
+    });
+    frags.push(f);
+  });
+  const fit = (f) => f.classList.toggle('rv4-clip', f.scrollHeight > f.clientHeight + 1);
+  const all = () => frags.forEach(fit);
+  if (window.ResizeObserver) { const ro = new ResizeObserver(all); frags.forEach((f) => ro.observe(f)); }
+  if (window.MutationObserver) frags.forEach((f) => new MutationObserver(() => fit(f)).observe(f, { childList: true, subtree: true, characterData: true }));
+  addEventListener('resize', all);
+  document.fonts && document.fonts.ready.then(all);
+  all();
+})();
+// Покупка тарифа: кнопки с data-tariff. До открытия продаж — информационное окно, после — окно оплаты выбранного тарифа.
+// Закрытие кнопкой, кликом по фону и Esc; фокус возвращается к кнопке.
+let payOpener = null;
+(() => {
+  const pay = document.getElementById('pay-dialog'), info = document.getElementById('sales-dialog');
+  const fill = (d, t) => {
+    d.dataset.tariff = t;
+    d.querySelector('[data-tariff-name]').textContent = TARIFFS[t].name;
+    d.querySelector('[data-tariff-price]').textContent = TARIFFS[t].price;
+  };
+  const links = (t) => pay.querySelectorAll('.pay-opt').forEach((a) => {
+    const url = a.dataset.pay === 'tribute' ? PAY_LINKS[t].tribute : PAY_LINKS.support;
+    const st = a.querySelector('[data-pay-status]');
+    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.removeAttribute('aria-disabled'); st.textContent = ''; }
+    else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); st.textContent = 'Ссылка появится позже'; }
+  });
+  window.buyTariff = (t) => {
+    if (!TARIFFS[t]) return;
+    payOpener = document.activeElement;
+    const d = Date.now() < SALES_OPEN ? info : pay;
+    fill(d, t);
+    if (d === pay) links(t);
+    d.showModal();
+  };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-tariff]');
+    if (b) buyTariff(b.dataset.tariff);
+  }, true);
+  for (const d of [pay, info]) {
+    d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+    d.addEventListener('close', () => { if (payOpener && payOpener.isConnected) payOpener.focus(); });
+  }
+})();
 render();
+// Мобильное меню: бургер ⇄ крестик; закрывается выбором пункта, Esc, нажатием вне меню и при переходе к десктопной ширине.
+(() => {
+  const hdr = document.querySelector('.hdr'), btn = hdr.querySelector('.hdr-burger');
+  const set = (open, focus) => {
+    hdr.classList.toggle('hdr-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    if (!open && focus) btn.focus();
+  };
+  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  hdr.querySelector('.hdr-menu').addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && hdr.classList.contains('hdr-open')) set(false, true); });
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#snd')) return; // кнопка звука в шапке не закрывает меню
+    if (hdr.classList.contains('hdr-open') && !hdr.contains(e.target)) set(false);
+  });
+  matchMedia('(max-width: 900px)').addEventListener('change', (m) => { if (!m.matches) set(false); });
+})();
 
+// SOUND
+// Фоновая музыка: громкость 20%, по кругу; если автозапуск запрещён — с первого действия посетителя.
+// Выбор «выключить» запоминается (localStorage) и не отменяется при обновлении страницы.
+(() => {
+  const a = document.getElementById('bg-music'), b = document.getElementById('snd'), KEY = 'delsol-sound';
+  let pref = null;
+  try { pref = localStorage.getItem(KEY); } catch (e) {}
+  const save = (v) => { pref = v; try { localStorage.setItem(KEY, v); } catch (e) {} };
+  const VOL = 0.2, FADE = 400; // громкость и длительность плавного затухания / нарастания, мс
+  a.volume = VOL;
+  // Safari на iOS не даёт менять громкость из скрипта (volume всегда 1) — тогда без затухания: сразу пауза / запуск
+  const canFade = (() => { try { a.volume = 0.1; const ok = Math.abs(a.volume - 0.1) < 0.001; a.volume = VOL; return ok; } catch (e) { return false; } })();
+  // шаги по таймеру, а не requestAnimationFrame: в скрытой вкладке кадры не рисуются; громкость считается по прошедшему времени
+  let fadeId = 0;
+  const stopFade = () => { if (fadeId) { clearInterval(fadeId); fadeId = 0; } };
+  const fade = (to, done) => {
+    stopFade();
+    const from = a.volume, t0 = performance.now();
+    fadeId = setInterval(() => {
+      const k = Math.min(1, (performance.now() - t0) / FADE);
+      a.volume = from + (to - from) * k;
+      if (k >= 1) { stopFade(); if (done) done(); }
+    }, 16);
+  };
+  const sync = () => { const on = !a.paused; b.classList.toggle('snd-muted', !on); b.setAttribute('aria-label', on ? 'Выключить звук' : 'Включить звук'); };
+  a.addEventListener('play', sync); a.addEventListener('pause', sync);
+  const EV = ['pointerdown', 'keydown', 'touchend'];
+  const disarm = () => EV.forEach((t) => removeEventListener(t, onFirst, true));
+  const arm = () => EV.forEach((t) => addEventListener(t, onFirst, true));
+  const start = () => { stopFade(); a.volume = VOL; return a.play().catch(() => { if (a.paused && pref !== 'off') arm(); }); };
+  function onFirst(e) {
+    if (b.contains(e.target)) return; // кнопку обрабатывает её собственный клик
+    disarm();
+    if (pref !== 'off' && a.paused) start();
+  }
+  // Уход со вкладки, сворачивание браузера, переход в другое приложение: плавно затихает и встаёт на паузу.
+  // Возвращение: с того же места, плавно до прежней громкости. Это не выбор посетителя — сохранённая настройка не меняется.
+  let tabPaused = false;
+  const away = (now) => {
+    if (a.paused || tabPaused) return;
+    tabPaused = true;
+    if (!canFade || now === true) { stopFade(); a.pause(); a.volume = VOL; return; }
+    fade(0, () => { a.pause(); a.volume = VOL; });
+  };
+  const back = () => {
+    if (!tabPaused) return;
+    tabPaused = false;
+    if (pref === 'off') return;
+    if (!a.paused) { if (canFade) fade(VOL); else a.volume = VOL; return; } // вернулись посреди затухания
+    stopFade();
+    if (canFade) a.volume = 0;
+    a.play().then(() => { if (!tabPaused && canFade) fade(VOL); })
+      // браузер может запретить повторный автозапуск: ждём первого действия посетителя, громкость прежняя
+      .catch(() => { if (tabPaused) return; a.volume = VOL; if (a.paused && pref !== 'off') arm(); });
+  };
+  document.addEventListener('visibilitychange', () => (document.hidden ? away() : back()));
+  // Safari на iOS: страница может уйти в кэш без отдельного события видимости; таймеры там уже не идут — пауза сразу
+  addEventListener('pagehide', () => away(true));
+  addEventListener('pageshow', (e) => { if (e.persisted && !document.hidden) back(); });
+  b.addEventListener('click', () => {
+    disarm(); stopFade(); tabPaused = false;
+    if (a.paused) { save('on'); start(); } else { save('off'); a.pause(); a.volume = VOL; }
+  });
+  sync();
+  // музыка начинает грузиться только после загрузки страницы, чтобы не отнимать канал у первого экрана;
+  // если посетитель успел нажать что-то раньше — играем сразу
+  if (pref !== 'off') {
+    arm();
+    const auto = () => { if (a.paused && pref !== 'off') { disarm(); start(); } };
+    if (document.readyState === 'complete') auto(); else addEventListener('load', auto, { once: true });
+  }
+
+  // Кнопка не закрывает текст и другие кнопки: если под ней оказывается содержимое, она уходит к краю экрана.
+  const SEL = 'a[href], button, [role="button"], input, p, h1, h2, h3, h4, li, blockquote, label';
+  let raf = 0;
+  const blocker = (L, T, R, B) => {
+    for (const e of document.querySelectorAll(SEL)) {
+      if (e === b || b.contains(e)) continue;
+      const r = e.getBoundingClientRect();
+      if (!r.width || !r.height || r.left >= R || r.right <= L || r.top >= B || r.bottom <= T) continue;
+      if (e.closest('dialog, .hdr') || getComputedStyle(e).visibility === 'hidden') continue;
+      return r;
+    }
+    return null;
+  };
+  const MOB = matchMedia('(max-width: 900px)');
+  const place = () => {
+    raf = 0;
+    if (MOB.matches) { b.classList.remove('snd-tuck'); b.style.removeProperty('--snd-y'); return; } // на телефоне кнопка в шапке
+    const m = 4, w = b.offsetWidth, x = b.offsetLeft, top = b.offsetTop;
+    // 1) полный круг на своём месте; 2) у края экрана (видна половина); 3) у края и выше мешающего элемента
+    const tuck = !!blocker(x - m, top - m, x + w + m, top + w + m);
+    let dy = 0;
+    if (tuck) {
+      const L = innerWidth - 24;
+      const hdr = document.querySelector('.hdr'), minTop = (hdr ? hdr.getBoundingClientRect().bottom : 0) + 12;
+      for (let k = 0, r; k < 6 && (r = blocker(L, top + dy - m, innerWidth, top + dy + w + m)); k++) dy = r.top - m - w - top;
+      if (top + dy < minTop) dy = 0; // выше шапки не поднимаемся
+    }
+    b.classList.toggle('snd-tuck', tuck);
+    b.style.setProperty('--snd-y', dy + 'px');
+  };
+  const queue = () => { if (!raf) raf = requestAnimationFrame(place); };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  if (window.ResizeObserver) new ResizeObserver(queue).observe(document.body);
+  queue();
+})();
+// /SOUND
 </script>
 </body>
 </html>
