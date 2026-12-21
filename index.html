@@ -371,9 +371,7 @@ html.rv-lock{overflow:hidden}
 .hero-strip li:nth-child(4){left:calc(1094 * var(--u))}.hero-strip li:nth-child(4) svg{width:calc(43 * var(--u))}.hero-strip li:nth-child(4) .lbl{left:calc(64 * var(--u))}.hero-strip li:nth-child(4)::before{left:calc(-37 * var(--u))}
 @media (min-width:901px){.hero-strip li:nth-child(3) .lbl,.hero-strip li:nth-child(4) .lbl{white-space:normal;width:calc(205 * var(--u));line-height:1.15}.hero-strip li:nth-child(4) .lbl{width:calc(290 * var(--u))}} /* длинные плашки: две строки */
 @media (max-width:900px){.hero-strip .lbl br{display:none}} /* на телефоне перенос по ширине карточки */
-/* ВРЕМЕННО: варианты цвета мобильных плашек. 1 — как сейчас; 2 — фон кнопки «Получить доступ»; 3 — фон плашки с датой. */
-.sv-switch{display:none}
-@media (max-width:900px){.hero .sv-switch{order:11;display:flex;justify-content:center;gap:6px;margin-top:26px;margin-bottom:-14px}.sv-switch button{min-height:34px;padding:6px 12px;border:1px solid rgba(201,163,91,.55);border-radius:999px;background:transparent;color:#F1DDB0;font:500 13px/1 'EB Garamond',serif;cursor:pointer}.sv-switch button[aria-pressed="true"]{background:#C9A35B;color:#0E1B09;border-color:#C9A35B}.hero-strip[data-sv="2"] li:nth-child(n){background:radial-gradient(ellipse at 50% 35%,#741821 0%,#5A0F16 55%,#3E080D 100%)}.hero-strip[data-sv="3"] li:nth-child(n){background:rgba(70,10,11,.6)}} /* /ВРЕМЕННО */
+@media (max-width:900px){.hero .hero-strip li:nth-child(n){background:radial-gradient(ellipse at 50% 35%,#741821 0%,#5A0F16 55%,#3E080D 100%)}} /* мобильные плашки: фон кнопки «Получить доступ» (вариант 2, 21.12.2026) */
 @media (min-width:901px){.hero-strip{isolation:isolate}.hero-strip::after{content:'';position:absolute;z-index:-1;left:calc(49 * var(--u));width:calc(1422 * var(--u));top:calc(-18 * var(--u));bottom:calc(-18 * var(--u));background:rgba(14,27,9,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(201,163,91,.28);border-radius:calc(16 * var(--u))}.hero-strip li+li::before{top:calc(5 * var(--u))}} /* десктоп: подложка под полосой преимуществ, разделители по центру */
 /* ===== Телефоны и планшеты (до 900 px): компактная шапка с бургер-меню, вертикальный первый экран ===== */
 @media (max-width:900px){
@@ -456,9 +454,6 @@ html.rv-lock{overflow:hidden}
 <div class="hero-m-art" aria-hidden="true"></div>
 <div class="hero-m-intro" id="hero-intro" aria-hidden="true"><svg viewBox="0 0 248 28" fill="#D9B46C"><rect x="0" y="13.4" width="248" height="1.2"/><path d="M123 0l3.4 10.6L136 14l-9.6 3.4L123 28l-3.4-10.6L110 14l9.6-3.4z"/></svg></div>
 <a href="#library" class="hero-more"><svg aria-hidden="true" viewBox="0 0 22 24" fill="currentColor"><path d="M0 0l22 12L0 24z"/></svg>УЗНАТЬ ПОДРОБНЕЕ</a>
-<!-- ВРЕМЕННО: переключатель цвета мобильных плашек (на согласовании) -->
-<div class="sv-switch" role="group" aria-label="Цвет плашек преимуществ"><button type="button" data-sv="1" aria-pressed="true">Вариант 1</button><button type="button" data-sv="2" aria-pressed="false">Вариант 2</button><button type="button" data-sv="3" aria-pressed="false">Вариант 3</button></div>
-<!-- /ВРЕМЕННО -->
 <ul class="hero-strip">
 <li><svg aria-hidden="true" viewBox="0 0 42 40" fill="currentColor"><path d="M21 0l3.6 16.4L42 20l-17.4 3.6L21 40l-3.6-16.4L0 20l17.4-3.6z"/><path d="M21 20l9-9M21 20l9 9M21 20l-9 9M21 20l-9-9" stroke="currentColor" stroke-width="1.3"/></svg><span class="lbl">7 полноценных модулей</span></li>
 <li><svg aria-hidden="true" viewBox="0 0 30 23" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M15 4.5C11.6 1.8 6.5 1.2 1.5 2v17.2c5-.8 10.1-.2 13.5 2.5 3.4-2.7 8.5-3.3 13.5-2.5V2c-5-.8-10.1-.2-13.5 2.5zM15 4.5v17.2"/><path d="M4.5 6.6c2.6-.3 5.2 0 7.6 1M4.5 10.2c2.6-.3 5.2 0 7.6 1M4.5 13.8c2.6-.3 5.2 0 7.6 1M18 7.6c2.4-1 5-1.3 7.6-1M18 11.2c2.4-1 5-1.3 7.6-1M18 14.8c2.4-1 5-1.3 7.6-1"/></svg><span class="lbl">Практические задания</span></li>
@@ -1292,6 +1287,5 @@ render();
 })();
 // /SOUND
 </script>
-<script>/* ВРЕМЕННО: переключатель цвета мобильных плашек */(function(){var s=document.querySelector('.sv-switch'),u=document.querySelector('.hero-strip');if(!s||!u)return;s.addEventListener('click',function(e){var b=e.target.closest('button[data-sv]');if(!b)return;var v=b.dataset.sv;if(v==='1')u.removeAttribute('data-sv');else u.setAttribute('data-sv',v);s.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});});})();</script>
 </body>
 </html>
