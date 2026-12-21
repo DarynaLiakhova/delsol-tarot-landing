@@ -6,6 +6,47 @@
 <title>Del’ Sol’ Tarot — авторская платформа для изучения Таро</title>
 <meta name="description" content="Авторская платформа для изучения Таро: библиотека видеоуроков, конспектов и методологии на основе 17 лет практики.">
 <meta name="robots" content="noindex">
+<script>
+/* Прокрутка. Причины прежних ошибок: браузер сам восстанавливал позицию при загрузке из истории (обновление, вкладка,
+   поднятая заново iOS/Telegram) — страница открывалась не с первого экрана; а глобальная плавная прокрутка превращала
+   это восстановление (и переход по ссылке с якорем) в видимую «самопрокрутку» от верха.
+   Теперь: новое открытие и обновление — с первого экрана (с якорем — сразу у блока); «Назад» — мгновенно на прежнее место;
+   плавная прокрутка включается только после загрузки — для меню и кнопок. Масштаб двумя пальцами не трогаем. */
+(function () {
+  var H = history, KEY = '__delsolScroll';
+  if (!('scrollRestoration' in H)) return;
+  H.scrollRestoration = 'manual';
+  var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  var type = nav ? nav.type : (performance.navigation && performance.navigation.type === 2 ? 'back_forward' : 'navigate');
+  var saved = type === 'back_forward' && H.state && H.state[KEY];
+  var root = document.documentElement, touched = false, timer = 0;
+  window.__delsolUI = function () { return saved ? saved.ui : null; }; // раскрытые блоки при «Назад»
+  // позиция = секция у верхнего края экрана + смещение внутри него (точно и после догрузки шрифтов)
+  function mark() {
+    var y = window.scrollY, best = null, all = document.querySelectorAll('section[id]');
+    for (var i = 0; i < all.length; i++) { var r = all[i].getBoundingClientRect(); if (r.height && r.top <= 0 && r.bottom > 0) best = all[i]; }
+    return { y: y, id: best ? best.id : '', off: best ? y - (best.getBoundingClientRect().top + y) : 0, ui: window.__delsolUIState ? window.__delsolUIState() : null };
+  }
+  function where(s) { var el = s.id && document.getElementById(s.id); return el ? el.getBoundingClientRect().top + window.scrollY + s.off : s.y; }
+  function go(s) { var y = Math.round(where(s)); if (Math.abs(window.scrollY - y) > 1) window.scrollTo({ top: y, behavior: 'instant' }); }
+  function save() { try { var st = {}, o = H.state; if (o && typeof o === 'object') for (var k in o) st[k] = o[k]; st[KEY] = mark(); H.replaceState(st, ''); } catch (e) {} }
+  addEventListener('scroll', function () { clearTimeout(timer); timer = setTimeout(save, 250); }, { passive: true });
+  addEventListener('pagehide', save);
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) save(); }, true);
+  // «Назад»/«Вперёд» по якорям внутри страницы (переход по якорю тоже даёт popstate, но без сохранённой позиции — его ведёт браузер)
+  addEventListener('popstate', function (e) { var s = e.state && e.state[KEY]; if (s) go(s); });
+  if (saved) {
+    ['touchstart', 'wheel', 'keydown', 'pointerdown'].forEach(function (ev) { addEventListener(ev, function () { touched = true; }, { once: true, passive: true }); });
+    var again = function () { if (!touched) go(saved); };
+    document.addEventListener('DOMContentLoaded', again);
+    addEventListener('load', again);
+    if (document.fonts) document.fonts.ready.then(again);
+  }
+  // плавная прокрутка — только для переходов после загрузки
+  var smooth = function () { requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('sm'); }); }); };
+  if (document.readyState === 'complete') smooth(); else addEventListener('load', smooth);
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
@@ -282,7 +323,7 @@ html.rv-lock{overflow:hidden}
 .manifest-right{gap:18px;font-size:16px;line-height:1.7;color:#3A2B2F}
 @media (max-width:900px){.manifest-grid{grid-template-columns:minmax(0,1fr);gap:32px}}
 </style>
-<style>html{scroll-behavior:smooth;scroll-padding-top:calc(66 * min(100vw / 1672, 100svh / 941) + 1px)}img{max-width:100%}@media (max-width:900px){html{scroll-padding-top:62px}}</style>
+<style>html.sm{scroll-behavior:smooth}html{scroll-padding-top:calc(66 * min(100vw / 1672, 100svh / 941) + 1px)}img{max-width:100%}@media (max-width:900px){html{scroll-padding-top:62px}}</style>
 <style>
 /* Шапка и первый экран по референсу заказчицы (1672×941).
    1 единица --u = 1 px референса; масштаб — по ширине, а в низком окне — по высоте,
@@ -929,6 +970,12 @@ class Component extends DCLogic {
 }
 
 const comp = new Component({});
+// «Назад» после ухода со страницы (например, на просмотр картинки): раскрытые пример, «Подробнее» и вопросы — как были, без анимации.
+(() => {
+  const ui = window.__delsolUI && window.__delsolUI();
+  if (ui) Object.assign(comp.state, { mex: !!ui.mex, extra: !!ui.extra, faqMore: !!ui.faqMore, open: typeof ui.open === 'number' ? ui.open : comp.state.open, mexAnim: false });
+  window.__delsolUIState = () => ({ mex: comp.state.mex, extra: comp.state.extra, faqMore: comp.state.faqMore, open: comp.state.open });
+})();
 const HOLE = /\{\{\s*([\w.]+)\s*\}\}/g;
 function get(scope, path) {
   if (path === 'true') return true;
