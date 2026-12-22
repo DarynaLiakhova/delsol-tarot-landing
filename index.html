@@ -209,6 +209,14 @@ a{color:#E2C07A}a:hover{color:#F4EADB}
 .pay-note{margin:0;font-size:15px;line-height:1.6;color:#E9DDC8}
 .pay-ok{margin-top:6px;min-height:52px;border:1px solid #C9A35B;border-radius:999px;background:var(--wine-btn);color:#F4EADB;cursor:pointer;font-family:Manrope,sans-serif;font-size:15px;font-weight:700;letter-spacing:.08em}
 .pay-ok:focus-visible{outline:2px solid #F0D39B;outline-offset:3px}
+/* окно «Продажи ещё не открылись»: абзац про Telegram и кнопка-ссылка на канал; окно не выше экрана, лишнее — прокрутка внутри */
+.pay-tg{margin:0;font-size:15px;line-height:1.6;color:#E9DDC8}
+.pay-gold{color:#E2C07A;font-weight:600}
+a.pay-ok{display:flex;align-items:center;justify-content:center;gap:10px;padding:0 20px;text-align:center;text-decoration:none}
+a.pay-ok svg{flex:none}
+a.pay-ok:hover{background:var(--wine-btn-hover)}
+.pay{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+@media (max-width:400px){#sales-dialog .pay-box{gap:10px;padding:36px 20px 20px}#sales-dialog .pay-title{font-size:27px}#sales-dialog .pay-tariff,#sales-dialog .pay-note,#sales-dialog .pay-tg{font-size:14px;line-height:1.5}#sales-dialog a.pay-ok{gap:8px;padding:0 14px;font-size:14px;letter-spacing:.05em}} /* узкие телефоны: окно целиком в экране */
 /* варианты 1–4 «Нового Солнца» — только для сравнения оформления */
 .pay{max-width:min(92vw,480px);width:100%;padding:0;border:1px solid #C9A35B;border-radius:24px;background:var(--velvet-900);color:#F4EADB;box-shadow:0 40px 80px rgba(0,0,0,.5)}
 .pay::backdrop{background:rgba(7,15,5,.72);backdrop-filter:blur(3px)}
@@ -721,7 +729,7 @@ html.rv-lock{overflow:hidden}
 <div class="ns5-card ns5-combo">
 <h3>«Комбо»<span class="ns5-sep"> · </span><span class="ns5-tag">Подписка и личное сопровождение</span></h3>
 <p class="ns5-price"><span class="ns5-new">34&nbsp;888&nbsp;₽</span> <span class="ns5-per">в месяц</span> <span class="ns5-was">вместо <s>37&nbsp;777&nbsp;₽</s></span></p>
-<p>Всё, что входит в подписку, и месяц работы лично со мной. Будем разбирать ваши расклады, ход ваших рассуждений и те самые детали, которые могли ускользнуть от вашего внимания. Дополнительно каждый месяц я разбираю до пяти ваших раскладов.</p>
+<p>Всё, что входит в подписку, и месяц работы лично со мной. А также до 5 личных раскладов на любую тему дополнительно к раскладам, данным в заданиях по прохождению уроков. Будем разбирать ваши расклады, ход ваших рассуждений и те самые детали, которые могли ускользнуть от вашего внимания.</p>
 <p class="ns5-note">Комбо с моим личным сопровождением является дополнительной возможностью, не является обязательным для успешного освоения материалов платформы и приобретается по желанию.</p>
 <button type="button" class="ns5-buy" data-tariff="combo" aria-haspopup="dialog">КУПИТЬ «КОМБО»</button>
 </div>
@@ -835,7 +843,8 @@ html.rv-lock{overflow:hidden}
 <h2 id="sales-title" class="pay-title">Продажи ещё не открылись</h2>
 <p class="pay-tariff"><span data-tariff-name></span><br><span data-tariff-price></span></p>
 <p class="pay-note">Платформа и продажи откроются 17 января 2027 года в 17:17 по московскому времени. До этого момента оплата недоступна.</p>
-<button type="button" class="pay-ok" data-close>ПОНЯТНО</button>
+<p class="pay-tg">Оставайтесь со мной в Telegram — там у вас будет возможность получить <span class="pay-gold">ранний привилегированный доступ</span> и дополнительное предложение для своих, которого не будет в открытом доступе, а ещё много полезных материалов.</p>
+<a class="pay-ok" href="https://t.me/delsol_me" target="_blank" rel="noopener noreferrer" data-close><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 3.2 2.9 10.4c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.6.2 1.8-.8l3.3-15.3c.3-1.3-.5-1.9-1.4-1.4zM9.4 13.4l8.9-5.6c.4-.3.8-.1.5.2l-7.4 6.7-.3 3.2-1.7-4.5z"/></svg>ПЕРЕЙТИ В TELEGRAM</a>
 </div>
 </dialog>
 
