@@ -945,9 +945,7 @@ class Component extends DCLogic {
     // авторский порядок; первые MAIN вопросов видны сразу, остальные — под кнопкой «Ещё вопросы»
     const order = data.map((_, i) => i).filter((i) => REFERRAL || data[i][2] !== 'referral');
     const MAIN = 9;
-    // шаблон пересоздаёт узлы при перерисовке — возвращаем клавиатурный фокус на элемент с тем же номером
-    const refocus = (sel, k) => setTimeout(() => { const el = document.querySelectorAll(sel)[k]; if (el) el.focus({ preventScroll: true }); }, 0);
-    // Раскрыть/свернуть вопрос — без скачков. Шаблон пересоздаёт узлы списка при каждой перерисовке, и браузерная привязка
+    // Раскрыть/свернуть (вопросы FAQ, «Ещё вопросы», «Подробнее», пример VI Жезлов) — без скачков. Шаблон пересоздаёт узлы списка при каждой перерисовке, и браузерная привязка
     // прокрутки (scroll anchoring) теряла опору — страница сдвигалась на случайную величину, в зависимости от того, где
     // она стояла. Теперь опора — элемент, который нажали (sel, k): после перерисовки страница смещается ровно на столько,
     // на сколько он сдвинулся, в том же такте, без таймеров. Клавиатурный фокус возвращается на него же.
@@ -972,20 +970,15 @@ class Component extends DCLogic {
       mexRot: mex ? 180 : 0,
       toggleMex: () => {
         const opening = !this.state.mex;
-        this.setState({ mex: opening, mexAnim: opening });
-        refocus('section.manifest .mex-toggle', 0);
-        if (opening) setTimeout(() => {
-          const el = document.getElementById('manifest-example'); if (!el) return;
-          const top = el.getBoundingClientRect().top;
-          if (top > innerHeight * 0.7) scrollBy({ top: top - innerHeight * 0.3, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-        }, 30);
+        // без автоподтягивания к примеру: прокруткой управляет пользователь
+        steady('section.manifest .mex-toggle', 0, () => this.setState({ mex: opening, mexAnim: opening }));
       },
       extra: this.state.extra,
       extraLabel: this.state.extra ? 'Скрыть' : 'Подробнее',
-      toggleExtra: () => this.setState({ extra: !this.state.extra }),
+      toggleExtra: () => steady('[data-on="toggleExtra"]', 0, () => this.setState({ extra: !this.state.extra })),
       faqMore: this.state.faqMore,
       faqMoreLabel: this.state.faqMore ? 'Свернуть' : 'Ещё вопросы (' + (order.length - MAIN) + ')',
-      toggleFaqMore: () => { this.setState({ faqMore: !this.state.faqMore }); refocus('#faq .faq-more', 0); },
+      toggleFaqMore: () => steady('#faq .faq-more', 0, () => this.setState({ faqMore: !this.state.faqMore })),
       faq: shown.map((i) => [data[i], i]).map(([d, i]) => ({
         q: d[0], a: d[1], open: open === i, sign: open === i ? '−' : '+',
         expanded: open === i ? 'true' : 'false',
@@ -1067,14 +1060,26 @@ const app = document.getElementById('app');
 const REFERRAL = false;
 if (REFERRAL) document.querySelectorAll('template[data-referral]').forEach((t) => t.replaceWith(t.content));
 function render() { bind(app, comp.renderVals()); }
+// Модальные окна (отзывы, оплата, сообщение до открытия продаж): страница под окном не прокручивается,
+// после закрытия — то же место и фокус на кнопке, открывшей окно, без прокрутки к ней.
+const pageLock = (() => {
+  const html = document.documentElement; let y = 0, opener = null;
+  return {
+    on(from) { opener = from; y = scrollY; const sw = innerWidth - html.clientWidth; html.classList.add('rv-lock'); if (sw > 0) html.style.paddingRight = sw + 'px'; },
+    off() {
+      html.classList.remove('rv-lock'); html.style.paddingRight = '';
+      if (scrollY !== y) scrollTo({ top: y, behavior: 'instant' });
+      if (opener && opener.isConnected && opener.focus) opener.focus({ preventScroll: true });
+    }
+  };
+})();
 // Отзывы, вариант 4: карточки открывают окно-слайдер с нужным отзывом.
 (() => {
   const d = document.getElementById('rv-dialog');
   const track = d.querySelector('.rvd-track');
   const slides = Array.from(d.querySelectorAll('.rvd-slide'));
   const prev = d.querySelector('.rvd-prev'), next = d.querySelector('.rvd-next'), count = d.querySelector('.rvd-count');
-  const html = document.documentElement;
-  let idx = 0, opener = null, y = 0, target = null; // target — куда идёт программная прокрутка
+  let idx = 0, target = null; // target — куда идёт программная прокрутка
   const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
   // высота окна следует за текущим отзывом (длинный упирается в предел и прокручивается внутри)
   const fit = () => { track.style.height = slides[idx].offsetHeight + 'px'; };
@@ -1098,10 +1103,7 @@ function render() { bind(app, comp.renderVals()); }
     if (i !== idx && Math.abs(track.scrollLeft - idx * track.clientWidth) > track.clientWidth / 2) { idx = i; apply(); }
   }, { passive: true });
   const open = (i, card) => {
-    opener = card; y = scrollY;
-    const sw = innerWidth - html.clientWidth;
-    html.classList.add('rv-lock');
-    if (sw > 0) html.style.paddingRight = sw + 'px';
+    pageLock.on(card);
     d.showModal();
     track.style.transition = 'none';
     idx = i; apply(); target = null;
@@ -1110,11 +1112,7 @@ function render() { bind(app, comp.renderVals()); }
     slides[i].querySelector('.rvd-text').scrollTop = 0;
     d.querySelector('.rvd-close').focus();
   };
-  d.addEventListener('close', () => {
-    html.classList.remove('rv-lock'); html.style.paddingRight = '';
-    if (scrollY !== y) scrollTo({ top: y, behavior: 'instant' });
-    if (opener && opener.isConnected) opener.focus({ preventScroll: true });
-  });
+  d.addEventListener('close', () => pageLock.off());
   d.addEventListener('click', (e) => {
     if (e.target === d || e.target.closest('.rvd-close')) { d.close(); return; }
     if (e.target.closest('.rvd-prev')) go(idx - 1);
@@ -1171,6 +1169,7 @@ let payOpener = null;
     const d = Date.now() < SALES_OPEN ? info : pay;
     fill(d, t);
     if (d === pay) links(t);
+    pageLock.on(payOpener);
     d.showModal();
   };
   document.addEventListener('click', (e) => {
@@ -1179,7 +1178,7 @@ let payOpener = null;
   }, true);
   for (const d of [pay, info]) {
     d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
-    d.addEventListener('close', () => { if (payOpener && payOpener.isConnected) payOpener.focus(); });
+    d.addEventListener('close', () => pageLock.off());
   }
 })();
 render();
