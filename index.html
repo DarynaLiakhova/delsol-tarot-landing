@@ -68,6 +68,11 @@ a{color:#E2C07A}a:hover{color:#F4EADB}
 .tile:hover{transform:translateY(-.4cqw);box-shadow:0 0 0 .22cqw rgba(240,207,160,.75),0 1cqw 2.4cqw rgba(20,6,10,.45)}
 .cta-gold:hover{background:#E2C07A !important}
 .faq-q:hover{color:#E2C07A !important}
+.faq-a-grid{display:grid;grid-template-rows:1fr}
+.faq-a-grid>.faq-a{min-height:0;overflow:hidden}
+.faq-a-grid.faq-anim{animation:faqIn .34s cubic-bezier(.2,.7,.2,1)}
+@keyframes faqIn{from{grid-template-rows:0fr;opacity:0}to{grid-template-rows:1fr;opacity:1}}
+@media (prefers-reduced-motion:reduce){.faq-a-grid.faq-anim{animation:none}}
 .secrets-coda::before{content:'';display:block;width:64px;height:1px;margin:0 auto 28px;background:#C9A35B}
 .sol-hl{font-family:'Cormorant Garamond',serif;font-variant-numeric:lining-nums;font-size:1.45em;font-weight:700;line-height:1;white-space:nowrap;color:#E2C07A}
 .sol-hl-big{font-size:2em;font-weight:600}
@@ -777,7 +782,7 @@ html.rv-lock{overflow:hidden}
 <div style="border-bottom: 1px solid rgba(201,163,91,0.35)">
 <button class="faq-q" data-on="item.toggle" aria-expanded="{{ item.expanded }}" style="width: 100%; min-height: 64px; padding: 20px 4px; display: flex; justify-content: space-between; align-items: center; gap: 16px; background: none; border: none; cursor: pointer; text-align: left; font-family: Manrope, sans-serif; font-size: 17px; font-weight: 600; color: #F4EADB">{{ item.q }}<span aria-hidden="true" style="font-size: 24px; color: #E2C07A">{{ item.sign }}</span></button>
 <div data-if="item.open" style="display: contents">
-<div class="faq-a" style="padding: 0 4px 24px; font-size: 15px; line-height: 1.7; color: #C9BEAA; white-space: pre-line">{{ item.a }}</div>
+<div class="faq-a-grid {{ item.aCls }}"><div class="faq-a" style="padding: 0 4px 24px; font-size: 15px; line-height: 1.7; color: #C9BEAA; white-space: pre-line">{{ item.a }}</div></div>
 </div>
 </div>
 </template>
@@ -944,6 +949,7 @@ class Component extends DCLogic {
     const refocus = (sel, k) => setTimeout(() => { const el = document.querySelectorAll(sel)[k]; if (el) el.focus({ preventScroll: true }); }, 0);
     const shown = order.slice(0, this.state.faqMore ? order.length : MAIN);
     const open = this.state.open;
+    const faqAnim = this.state.faqAnim; this.state.faqAnim = false;
     // Пример VI Жезлов: анимация появления только в отрисовке сразу после раскрытия или смены варианта.
     const mex = this.state.mex, mexAnim = this.state.mexAnim;
     this.state.mexAnim = false;
@@ -972,7 +978,8 @@ class Component extends DCLogic {
       faq: shown.map((i) => [data[i], i]).map(([d, i]) => ({
         q: d[0], a: d[1], open: open === i, sign: open === i ? '−' : '+',
         expanded: open === i ? 'true' : 'false',
-        toggle: () => { this.setState({ open: open === i ? -1 : i }); refocus('#faq .faq-q', shown.indexOf(i)); }
+        aCls: (open === i && faqAnim) ? 'faq-anim' : '',
+        toggle: () => { this.setState({ open: open === i ? -1 : i, faqAnim: open !== i }); refocus('#faq .faq-q', shown.indexOf(i)); }
       }))
     };
   }
