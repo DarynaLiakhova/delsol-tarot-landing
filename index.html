@@ -13,6 +13,10 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://delsoltarot.com/assets/og-image.jpg">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <script>
 /* Прокрутка. Причины прежних ошибок: браузер сам восстанавливал позицию при загрузке из истории (обновление, вкладка,
    поднятая заново iOS/Telegram) — страница открывалась не с первого экрана; а глобальная плавная прокрутка превращала
@@ -64,6 +68,8 @@
 body{margin:0;background:var(--velvet-900)}
 a{color:#E2C07A}a:hover{color:#F4EADB}
 .cta:hover{background:var(--wine-btn-hover) !important}
+/* «ОТКРЫТЬ ВОЗМОЖНОСТИ ТАРО» уже 390 px: шрифт и боковые отступы по ширине экрана — помещается в одну строку; от 390 px вид прежний */
+@media (max-width:389px){#possibilities a.cta{font-size:clamp(12.5px,3.85vw,15px) !important;padding-left:clamp(14px,4.5vw,36px) !important;padding-right:clamp(14px,4.5vw,36px) !important}}
 .plq-b:hover{filter:brightness(1.15);color:#fbecd8}
 .tile:hover{transform:translateY(-.4cqw);box-shadow:0 0 0 .22cqw rgba(240,207,160,.75),0 1cqw 2.4cqw rgba(20,6,10,.45)}
 .cta-gold:hover{background:#E2C07A !important}
@@ -536,7 +542,7 @@ html.rv-lock{overflow:hidden}
 </div>
 <p style="margin: 0 auto; max-width: 860px; text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-style: italic; line-height: 1.45; color: #E2C07A">Годовой расклад может стать стратегией движения к тому, каким вы хотите прожить свой год. И в этом одна из самых прекрасных привилегий владения Таро&nbsp;- возможность заглянуть в вероятное будущее и решить, насколько оно вас вообще устраивает.</p>
 <div style="display: flex; justify-content: center">
-<a href="#price" class="cta" style="box-sizing: border-box; min-height: 56px; display: inline-flex; align-items: center; padding: 16px 36px; background: var(--wine-btn); border: 1.5px solid #C9A35B; border-radius: 999px; text-decoration: none; font-size: 15px; font-weight: 600; letter-spacing: 0.08em; color: #F4EADB">ОТКРЫТЬ ВОЗМОЖНОСТИ ТАРО</a>
+<a href="#price" class="cta" style="box-sizing: border-box; min-height: 56px; display: inline-flex; align-items: center; justify-content: center; text-align: center; padding: 16px 36px; background: var(--wine-btn); border: 1.5px solid #C9A35B; border-radius: 999px; text-decoration: none; font-size: 15px; font-weight: 600; letter-spacing: 0.08em; color: #F4EADB">ОТКРЫТЬ ВОЗМОЖНОСТИ ТАРО</a>
 </div>
 </div>
 </section>
@@ -715,7 +721,7 @@ html.rv-lock{overflow:hidden}
 <div class="ns5-card ns5-combo">
 <h3>«Комбо»<span class="ns5-sep"> · </span><span class="ns5-tag">Подписка и личное сопровождение</span></h3>
 <p class="ns5-price"><span class="ns5-new">34&nbsp;888&nbsp;₽</span> <span class="ns5-per">в месяц</span> <span class="ns5-was">вместо <s>37&nbsp;777&nbsp;₽</s></span></p>
-<p>Всё, что входит в подписку, и месяц работы лично со мной. Будем разбирать ваши расклады, ход ваших рассуждений и те самые детали, которые могли ускользнуть от вашего внимания.</p>
+<p>Всё, что входит в подписку, и месяц работы лично со мной. Будем разбирать ваши расклады, ход ваших рассуждений и те самые детали, которые могли ускользнуть от вашего внимания. Дополнительно каждый месяц я разбираю до пяти ваших раскладов.</p>
 <p class="ns5-note">Комбо с моим личным сопровождением является дополнительной возможностью, не является обязательным для успешного освоения материалов платформы и приобретается по желанию.</p>
 <button type="button" class="ns5-buy" data-tariff="combo" aria-haspopup="dialog">КУПИТЬ «КОМБО»</button>
 </div>
